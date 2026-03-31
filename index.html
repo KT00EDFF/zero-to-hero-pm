@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero to Hero: The Complete Product Management Course</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--accent2:#0f3460;--bg:#f5f5f7;--card:#fff;--text:#1a1a2e;--text-light:#6b7280;--success:#10b981;--warning:#f59e0b;--border:#e5e7eb;--sidebar-w:280px;--brew:#6f4e37;--brew-light:#f5e6d3}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--primary);color:#fff;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;transition:transform .3s}
+.sidebar h2{padding:24px 20px 8px;font-size:1.1rem;color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
+.sidebar .logo{padding:20px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center}
+.sidebar .logo h1{font-size:1.3rem;font-weight:700;background:linear-gradient(135deg,var(--accent),#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sidebar .logo p{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:4px}
+.sidebar nav a{display:flex;align-items:center;padding:10px 20px;color:rgba(255,255,255,.7);text-decoration:none;font-size:.88rem;transition:all .2s;border-left:3px solid transparent;gap:10px}
+.sidebar nav a:hover,.sidebar nav a.active{background:rgba(255,255,255,.08);color:#fff;border-left-color:var(--accent)}
+.sidebar nav a .num{background:var(--accent2);color:rgba(255,255,255,.8);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.sidebar nav a.active .num{background:var(--accent)}
+.sidebar nav a.completed .num{background:var(--success)}
+.sidebar .progress-section{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1);margin-top:auto}
+.progress-bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ff6b6b);border-radius:3px;transition:width .5s;width:0%}
+.progress-label{font-size:.75rem;color:rgba(255,255,255,.5)}
+main{margin-left:var(--sidebar-w);flex:1;padding:0}
+.module{display:none;max-width:900px;margin:0 auto;padding:40px 40px 80px}
+.module.active{display:block}
+.module-header{margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid var(--border)}
+.module-header .mod-num{font-size:.85rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.module-header h1{font-size:2rem;font-weight:700;margin:8px 0;line-height:1.3}
+.module-header .subtitle{color:var(--text-light);font-size:1.05rem}
+h2{font-size:1.5rem;margin:32px 0 16px;color:var(--primary)}
+h3{font-size:1.2rem;margin:24px 0 12px;color:var(--secondary)}
+h4{font-size:1.05rem;margin:20px 0 8px;color:var(--accent2)}
+p{margin-bottom:16px}
+ul,ol{margin:0 0 16px 24px}
+li{margin-bottom:8px}
+.card{background:var(--card);border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid var(--border)}
+.card h3{margin-top:0}
+.card.highlight{border-left:4px solid var(--accent)}
+.card.brew{border-left:4px solid var(--brew);background:var(--brew-light)}
+.card.brew h3::before{content:"☕ ";font-size:1.1em}
+.card.success{border-left:4px solid var(--success);background:#ecfdf5}
+.card.warning{border-left:4px solid var(--warning);background:#fffbeb}
+.card.blue{border-left:4px solid var(--accent2);background:#eff6ff}
+.quote{background:var(--card);border-left:4px solid var(--accent);padding:16px 20px;margin:20px 0;border-radius:0 8px 8px 0;font-style:italic;color:#4b5563}
+.quote .attr{display:block;font-style:normal;font-weight:600;color:var(--primary);margin-top:8px;font-size:.9rem}
+.tt{position:relative;border-bottom:2px dotted var(--accent);cursor:help;font-weight:600;color:var(--accent2)}
+.tt .td{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:10px 14px;border-radius:8px;font-size:.82rem;font-weight:400;font-style:normal;width:280px;z-index:50;line-height:1.5;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.tt .td::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--primary)}
+.tt:hover .td{display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+table th{background:var(--primary);color:#fff;padding:12px 16px;text-align:left;font-weight:600}
+table td{padding:10px 16px;border-bottom:1px solid var(--border)}
+table tr:nth-child(even){background:#f9fafb}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.vs-table{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:20px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.vs-table .col{padding:20px}
+.vs-table .col:first-child{background:#fef2f2;border-right:1px solid var(--border)}
+.vs-table .col:last-child{background:#ecfdf5}
+.vs-table .col h4{margin-top:0}
+.hierarchy{display:flex;flex-direction:column;align-items:center;gap:0;margin:24px 0}
+.hierarchy .level{background:var(--card);border:2px solid var(--border);border-radius:10px;padding:12px 24px;text-align:center;position:relative;width:fit-content;min-width:200px}
+.hierarchy .level.l0{background:var(--primary);color:#fff;border-color:var(--primary);font-size:1.05rem;font-weight:700;min-width:300px}
+.hierarchy .level.l1{background:var(--accent2);color:#fff;border-color:var(--accent2);min-width:280px}
+.hierarchy .level.l2{background:#dbeafe;border-color:#93c5fd;min-width:260px}
+.hierarchy .level.l3{background:#e0e7ff;border-color:#a5b4fc;min-width:240px}
+.hierarchy .level.l4{background:#ede9fe;border-color:#c4b5fd;min-width:220px}
+.hierarchy .level.l5{background:#fce7f3;border-color:#f9a8d4;min-width:200px}
+.hierarchy .level.l6{background:#fef3c7;border-color:#fcd34d;min-width:180px}
+.hierarchy .arrow{color:var(--text-light);font-size:1.2rem}
+.formula{background:#1e1e2e;color:#a6e3a1;padding:16px 24px;border-radius:8px;font-family:'Courier New',monospace;margin:16px 0;font-size:.95rem}
+.nav-buttons{display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:2px solid var(--border)}
+.nav-buttons button{padding:12px 28px;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:600;transition:all .2s;border:none}
+.btn-prev{background:var(--card);color:var(--text);border:2px solid var(--border)!important}
+.btn-prev:hover{border-color:var(--accent)!important;color:var(--accent)}
+.btn-next{background:var(--accent);color:#fff}
+.btn-next:hover{background:#d63d56;transform:translateY(-1px)}
+.quiz-container{max-width:900px;margin:0 auto}
+.quiz-q{background:var(--card);border-radius:12px;padding:24px;margin:20px 0;border:1px solid var(--border)}
+.quiz-q h3{margin:0 0 16px;font-size:1rem}
+.quiz-q label{display:block;padding:10px 16px;margin:6px 0;border-radius:8px;cursor:pointer;transition:all .15s;border:2px solid var(--border)}
+.quiz-q label:hover{border-color:var(--accent2);background:#f0f4ff}
+.quiz-q label.selected{border-color:var(--accent);background:#fef2f2}
+.quiz-q label.correct{border-color:var(--success);background:#ecfdf5}
+.quiz-q label.incorrect{border-color:var(--accent);background:#fef2f2}
+.quiz-q input[type=radio]{margin-right:10px;accent-color:var(--accent)}
+.results-container{display:none}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.result-card{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border)}
+.result-card h4{margin:0 0 8px;font-size:.95rem}
+.score-bar{height:10px;background:var(--border);border-radius:5px;overflow:hidden;margin:8px 0}
+.score-fill{height:100%;border-radius:5px;transition:width 1s}
+.score-fill.high{background:var(--success)}
+.score-fill.med{background:var(--warning)}
+.score-fill.low{background:var(--accent)}
+.score-pct{font-size:1.5rem;font-weight:700}
+.result-msg{font-size:.85rem;color:var(--text-light);margin-top:4px}
+.overall-score{text-align:center;padding:32px;background:linear-gradient(135deg,var(--primary),var(--accent2));color:#fff;border-radius:16px;margin:24px 0}
+.overall-score .big{font-size:3rem;font-weight:800}
+.overall-score .label{font-size:1.1rem;opacity:.8;margin-top:4px}
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:200;background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:1.2rem}
+@media(max-width:900px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+main{margin-left:0}
+.hamburger{display:block}
+.module{padding:24px 20px 60px}
+.two-col,.results-grid{grid-template-columns:1fr}
+.vs-table{grid-template-columns:1fr}
+}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.78rem;font-weight:600;margin:2px}
+.tag.red{background:#fef2f2;color:var(--accent)}
+.tag.blue{background:#eff6ff;color:var(--accent2)}
+.tag.green{background:#ecfdf5;color:#059669}
+.tag.yellow{background:#fffbeb;color:#d97706}
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.leader-card{background:var(--card);border-radius:10px;padding:16px;border:1px solid var(--border);font-size:.9rem}
+.leader-card strong{color:var(--accent2)}
+.leader-card .book{color:var(--text-light);font-style:italic}
+.card.exercise{border-left:4px solid #8b5cf6;background:#f5f3ff}
+.card.exercise h3::before{content:"✏️ "}
+.transition{color:var(--text-light);font-style:italic;margin-bottom:24px;padding:16px 20px;background:#f9fafb;border-radius:8px;border-left:3px solid var(--border)}
+</style>
+</head>
+<body>
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+<aside class="sidebar">
+<div class="logo">
+<h1>Zero to Hero</h1>
+<p>The Complete PM Course</p>
+</div>
+<h2>Curriculum</h2>
+<nav id="nav">
+<a href="#" data-mod="welcome" class="active"><span class="num">!</span> Welcome</a>
+<a href="#" data-mod="mod1"><span class="num">1</span> What is Product Management?</a>
+<a href="#" data-mod="mod2"><span class="num">2</span> Design Thinking &amp; UX</a>
+<a href="#" data-mod="mod3"><span class="num">3</span> Understanding Your Users</a>
+<a href="#" data-mod="mod4"><span class="num">4</span> Product Strategy</a>
+<a href="#" data-mod="mod5"><span class="num">5</span> Strategy to Execution</a>
+<a href="#" data-mod="mod6"><span class="num">6</span> Product Discovery</a>
+<a href="#" data-mod="mod7"><span class="num">7</span> Prioritization Frameworks</a>
+<a href="#" data-mod="mod8"><span class="num">8</span> Agile &amp; Team Execution</a>
+<a href="#" data-mod="mod9"><span class="num">9</span> Metrics &amp; Success</a>
+<a href="#" data-mod="mod10"><span class="num">10</span> Regulated Industries</a>
+<a href="#" data-mod="mod11"><span class="num">11</span> Stakeholders &amp; Launch</a>
+<a href="#" data-mod="mod12"><span class="num">12</span> The PM Toolbox</a>
+<a href="#" data-mod="mod13"><span class="num">13</span> Career Growth</a>
+<a href="#" data-mod="assessment"><span class="num">&#10004;</span> Final Assessment</a>
+</nav>
+<div class="progress-section">
+<div class="progress-label">Course Progress: <span id="progress-pct">0%</span></div>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+</aside>
+
+<main>
+
+<!-- ==================== WELCOME ==================== -->
+<section class="module active" id="welcome">
+<div class="module-header">
+<div class="mod-num">Welcome</div>
+<h1>Zero to Hero: The Complete Product Management Course</h1>
+<p class="subtitle">A research-backed synthesis of the world's best PM thinking &mdash; from Marty Cagan to Teresa Torres to Melissa Perri and beyond.</p>
+</div>
+
+<div class="card highlight">
+<h3>Who Is This Course For?</h3>
+<p>You might be in marketing, finance, engineering, design, or any other field. Maybe you've heard the title "Product Manager" and wondered what it actually means. Maybe you use apps every day and think, <em>"I could make this better."</em> This course is your bridge from curious outsider to confident PM practitioner.</p>
+<p><strong>No prior PM experience required.</strong> We assume you're smart, curious, and a consumer of products &mdash; that's it.</p>
+</div>
+
+<h2>What You'll Learn</h2>
+<div class="two-col">
+<div class="card"><h4>Modules 1&ndash;3: Foundations</h4><p>What PMs do, design thinking, and understanding users.</p></div>
+<div class="card"><h4>Modules 4&ndash;7: Strategy &amp; Discovery</h4><p>Product strategy, the execution hierarchy, product discovery, and prioritization frameworks.</p></div>
+<div class="card"><h4>Modules 8&ndash;9: Agile Execution &amp; Metrics</h4><p>How teams build products with Agile and how to measure success with real metrics.</p></div>
+<div class="card"><h4>Modules 10&ndash;13: Advanced Practice &amp; Mastery</h4><p>Regulated industries, stakeholders &amp; launch, the PM toolbox, and career growth.</p></div>
+</div>
+
+<h2>Meet BrewRight: Your Running Example</h2>
+<div class="card brew">
+<h3>BrewRight Coffee Co.</h3>
+<p><strong>BrewRight</strong> is a fictional neighborhood coffee chain with 12 locations. They're beloved for their quality drinks and friendly baristas, but they're losing regulars to competitors who offer mobile ordering. The CEO has decided: <em>"We need an app."</em></p>
+<p>Throughout every module, we'll follow BrewRight's PM team as they go from that vague directive to a launched, successful product. You'll see every framework, concept, and methodology applied to a real (if fictional) scenario.</p>
+<p><strong>The BrewRight team:</strong></p>
+<ul>
+<li><strong>Maya</strong> &mdash; Product Manager (just transitioned from a marketing role)</li>
+<li><strong>Jordan</strong> &mdash; Product Designer</li>
+<li><strong>Alex</strong> &mdash; Tech Lead / Engineer</li>
+</ul>
+</div>
+
+<h2>The Thought Leaders Behind This Course</h2>
+<p>This course synthesizes decades of product wisdom. Every framework and principle is attributed to its source:</p>
+<div class="leader-grid">
+<div class="leader-card"><strong>Marty Cagan</strong> (SVPG)<br><span class="book">Inspired, Empowered, Transformed</span><br>Product discovery, empowered teams, the four risks</div>
+<div class="leader-card"><strong>Teresa Torres</strong><br><span class="book">Continuous Discovery Habits</span><br>Opportunity Solution Trees, continuous interviewing</div>
+<div class="leader-card"><strong>Melissa Perri</strong><br><span class="book">Escaping the Build Trap</span><br>The Build Trap, Product Kata, strategy deployment</div>
+<div class="leader-card"><strong>Don Norman</strong><br><span class="book">The Design of Everyday Things</span><br>Affordances, signifiers, mental models</div>
+<div class="leader-card"><strong>Eric Ries</strong><br><span class="book">The Lean Startup</span><br>Build-Measure-Learn, validated learning, MVP</div>
+<div class="leader-card"><strong>Clayton Christensen</strong><br><span class="book">Competing Against Luck</span><br>Jobs to Be Done framework</div>
+<div class="leader-card"><strong>Jake Knapp</strong><br><span class="book">Sprint</span><br>The Design Sprint (5-day process)</div>
+<div class="leader-card"><strong>Jeff Patton</strong><br><span class="book">User Story Mapping</span><br>Story mapping, the walking skeleton</div>
+<div class="leader-card"><strong>Shreyas Doshi</strong><br>Ex-Stripe, Google, Twitter, Yahoo PM<br>LNO Framework, pre-mortems, high-agency PM</div>
+<div class="leader-card"><strong>Gibson Biddle</strong><br>Former Netflix VP Product<br>DHM model (Delight, Hard-to-copy, Margin-enhancing)</div>
+<div class="leader-card"><strong>Lenny Rachitsky</strong><br>Ex-Airbnb Growth PM<br>#1 PM newsletter &amp; podcast, 7 Habits of PMs</div>
+<div class="leader-card"><strong>Aakash Gupta</strong><br>Ex-VP Product, Apollo.io<br>Product/Process/People framework, PM career paths</div>
+</div>
+
+<div class="nav-buttons">
+<div></div>
+<button class="btn-next" onclick="goTo('mod1')">Start Module 1 &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 1 ==================== -->
+<section class="module" id="mod1">
+<div class="module-header">
+<div class="mod-num">Module 1</div>
+<h1>What Is Product Management?</h1>
+<p class="subtitle">The role, the myths, and what PMs actually do every day.</p>
+</div>
+
+<h2>The Simplest Definition</h2>
+<p>A <strong>Product Manager</strong> is the person responsible for figuring out <em>what</em> to build and <em>why</em> &mdash; then working with a team to make it real. They don't write the code or create the designs, but they ensure the team is solving the right problems for the right people.</p>
+
+<div class="quote">"The hard part of product is not administering Jira, but working out what should go in the backlog to begin with."<span class="attr">&mdash; Marty Cagan, Silicon Valley Product Group</span></div>
+
+<h2>PM vs. Other Roles: Clearing Up Confusion</h2>
+<table>
+<tr><th>Role</th><th>Focus</th><th>Key Question</th></tr>
+<tr><td><strong>Product Manager</strong></td><td>What to build &amp; why</td><td>"Are we solving the right problem?"</td></tr>
+<tr><td><strong>Project Manager</strong></td><td>When &amp; how to deliver</td><td>"Are we on schedule and on budget?"</td></tr>
+<tr><td><strong>Program Manager</strong></td><td>Coordinating multiple projects</td><td>"Are all teams aligned and unblocked?"</td></tr>
+<tr><td><strong>Product Designer</strong></td><td>How it looks &amp; feels</td><td>"Can users accomplish their goal easily?"</td></tr>
+<tr><td><strong>Engineer / Developer</strong></td><td>Building the actual product</td><td>"Can we build this reliably and at scale?"</td></tr>
+</table>
+
+<h2>The PM Venn Diagram</h2>
+<p>Product management sits at the intersection of three worlds:</p>
+<div class="two-col">
+<div class="card" style="text-align:center">
+<pre style="font-size:.85rem;line-height:1.4;color:var(--accent2)">
+       ┌───────────┐
+       │  BUSINESS  │
+       │ (Viability)│
+       └─────┬─────┘
+             │
+    ┌────────┼────────┐
+    │     ★ PM ★      │
+    └────┬───────┬────┘
+         │       │
+  ┌──────┴──┐ ┌──┴───────┐
+  │  TECH   │ │   USER   │
+  │(Feasib.)│ │(Desir./UX)│
+  └─────────┘ └──────────┘
+</pre>
+</div>
+<div class="card">
+<ul>
+<li><strong>Business</strong> &mdash; Is this <span class="tt">viable<span class="td">Can the business support this? Will it make money, comply with regulations, and fit the company's strategy?</span></span>? Will it generate revenue, satisfy <span class="tt">stakeholders<span class="td">Anyone who has an interest in or is affected by a product &mdash; executives, customers, sales teams, engineers, partners, regulators.</span></span>, and comply with legal requirements?</li>
+<li><strong>Technology</strong> &mdash; Is this <span class="tt">feasible<span class="td">Can the engineering team actually build this with the time, tools, and skills available?</span></span>? Can engineering build it with the available resources?</li>
+<li><strong>User Experience</strong> &mdash; Is this <span class="tt">desirable<span class="td">Do real humans actually want this? Will they choose to use it and find value in it?</span></span>? Do real people actually want this and can they use it?</li>
+</ul>
+<p>The PM's job is to find solutions that satisfy <strong>all three</strong> circles &mdash; not just one.</p>
+</div>
+</div>
+
+<h2>Three PM Anti-Patterns to Avoid</h2>
+<p>Melissa Perri identifies three dysfunctional PM archetypes in <em>Escaping the Build Trap</em>:</p>
+<div class="card warning">
+<h4>1. The Mini-CEO</h4>
+<p>Believes they command the team. Makes decisions alone without involving engineers or designers. Despite job postings describing PMs this way, it's a broken model &mdash; PMs have influence, not authority.</p>
+<h4>2. The Waiter</h4>
+<p>Takes orders from <span class="tt">stakeholders<span class="td">Anyone who has an interest in or is affected by a product &mdash; executives, customers, sales teams, engineers, partners, regulators.</span></span> and turns them into a feature list. No vision, no strategy, no discovery. This leads to the "product death cycle" of shipping features nobody uses.</p>
+<h4>3. The Former Project Manager</h4>
+<p>Obsessed with <em>when</em> things ship, not <em>why</em> they should exist. Focuses on timelines and Gantt charts instead of outcomes.</p>
+</div>
+
+<h2>What a Great PM Actually Does</h2>
+<p>Great PMs are obsessed with outcomes, not outputs:</p>
+<div class="vs-table">
+<div class="col">
+<h4>Outputs (Not the Goal)</h4>
+<ul>
+<li>Features shipped</li>
+<li>Lines of code written</li>
+<li>Tickets closed</li>
+<li>Meetings attended</li>
+<li>Documents created</li>
+</ul>
+</div>
+<div class="col">
+<h4>Outcomes (The Real Goal)</h4>
+<ul>
+<li>Customer problems solved</li>
+<li>Revenue increased</li>
+<li><span class="tt">Retention<span class="td">The percentage of users who continue using your product over time. High retention = people keep coming back.</span></span> improved</li>
+<li>User satisfaction raised</li>
+<li>Business objectives achieved</li>
+</ul>
+</div>
+</div>
+<div class="quote">"Products and services are not inherently valuable. What has value is what they do for the customer."<span class="attr">&mdash; Melissa Perri, Escaping the Build Trap</span></div>
+
+<h2>A Day in the Life of a PM</h2>
+<div class="card">
+<table>
+<tr><th>Time</th><th>Activity</th><th>Category</th></tr>
+<tr><td>8:30 AM</td><td>Review overnight metrics &amp; customer support tickets</td><td><span class="tag blue">Data</span></td></tr>
+<tr><td>9:00 AM</td><td><span class="tt">Standup<span class="td">A brief daily meeting (usually 15 min) where each team member shares what they did yesterday, what they'll do today, and any blockers.</span></span> with engineering team</td><td><span class="tag green">Delivery</span></td></tr>
+<tr><td>9:30 AM</td><td>Customer interview (30 min)</td><td><span class="tag red">Discovery</span></td></tr>
+<tr><td>10:30 AM</td><td>Design review with product designer</td><td><span class="tag red">Discovery</span></td></tr>
+<tr><td>11:30 AM</td><td>Stakeholder update meeting</td><td><span class="tag yellow">Communication</span></td></tr>
+<tr><td>1:00 PM</td><td>Analyze A/B test results</td><td><span class="tag blue">Data</span></td></tr>
+<tr><td>2:00 PM</td><td>Write <span class="tt">user stories<span class="td">A short description of a feature from the user's perspective: "As a [type of user], I want [goal] so that [reason]."</span></span> for upcoming work</td><td><span class="tag green">Delivery</span></td></tr>
+<tr><td>3:00 PM</td><td>Prioritization session with the team</td><td><span class="tag red">Discovery</span></td></tr>
+<tr><td>4:00 PM</td><td>Unblock an engineer on a scope question</td><td><span class="tag green">Delivery</span></td></tr>
+</table>
+</div>
+<p>Notice the mix: PMs constantly switch between <strong>Discovery</strong> (deciding what to build), <strong>Delivery</strong> (helping the team build it), <strong>Data</strong> (understanding what's happening), and <strong>Communication</strong> (keeping everyone aligned).</p>
+
+<div class="card brew">
+<h3>BrewRight Example: Maya's First Day</h3>
+<p>Maya just transitioned from BrewRight's marketing team to become their first Product Manager. On day one, the CEO tells her: <em>"We need an app. Competitors have apps. Build one."</em></p>
+<p>A <strong>Waiter PM</strong> would immediately start listing features: mobile ordering, loyalty points, push notifications, store locator...</p>
+<p>But Maya knows better. Instead she asks:</p>
+<ul>
+<li>"What problem are we solving for our customers?"</li>
+<li>"Why are we losing regulars? Is it really because they want an app?"</li>
+<li>"How will we know if the app is successful?"</li>
+</ul>
+<p>She doesn't start with solutions. She starts with <strong>problems</strong>. This is the PM mindset.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Pick 3 digital products you use daily. For each, write down: (1) the likely Objective the PM team is chasing, (2) one Key Result they might track, (3) whether the product feels more output-focused or outcome-focused. Share your answers with a friend and discuss.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>PMs discover <em>what</em> to build and <em>why</em>; they don't build it themselves</li>
+<li>The role sits at the intersection of business, technology, and user experience</li>
+<li>Great PMs focus on <strong>outcomes</strong> (value created) not <strong>outputs</strong> (features shipped)</li>
+<li>Avoid the anti-patterns: don't be a Mini-CEO, a Waiter, or a glorified Project Manager</li>
+<li>Start with problems, not solutions</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('welcome')">&larr; Welcome</button>
+<button class="btn-next" onclick="goTo('mod2')">Module 2: Design Thinking &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 2 ==================== -->
+<section class="module" id="mod2">
+<div class="module-header">
+<div class="mod-num">Module 2</div>
+<h1>Design Thinking &amp; User Experience</h1>
+<p class="subtitle">How to think about products the way great designers do &mdash; with Don Norman as your guide.</p>
+</div>
+
+<div class="transition">Now that you understand what PMs do, let's explore how great products are designed &mdash; and why every PM needs to think like a designer.</div>
+
+<h2>Why PMs Need Design Thinking</h2>
+<p>You don't need to be a designer, but you need to <em>think</em> like one. Don Norman's <em>The Design of Everyday Things</em> (1988, revised 2013) established the principles that underpin every great product. If you've ever pushed a door that should be pulled, you've experienced bad design. PMs prevent that in software.</p>
+
+<h2>Norman's Six Principles of Good Design</h2>
+
+<div class="card">
+<h3>1. Affordances</h3>
+<p>An <span class="tt">affordance<span class="td">The relationship between an object's properties and a person's abilities that suggests how the object can be used. A chair "affords" sitting; a button "affords" pressing.</span></span> is what an object <em>lets you do</em>. A flat surface affords placing things on it. A button affords pressing. In software, a text field affords typing; a toggle switch affords turning on/off.</p>
+</div>
+
+<div class="card">
+<h3>2. Signifiers</h3>
+<p>A <span class="tt">signifier<span class="td">A perceivable signal that communicates what action is possible and how to do it. An underlined blue text "signifies" clickable link. A handle on a door "signifies" pull.</span></span> <em>communicates</em> where and how to take action. A blue underlined word signifies "I'm a link." A magnifying glass icon signifies "search here."</p>
+<p><strong>Key distinction:</strong> Affordances are what's <em>possible</em>. Signifiers show what's <em>visible</em>. Good design needs both.</p>
+</div>
+
+<div class="card">
+<h3>3. Conceptual Models</h3>
+<p>A <span class="tt">conceptual model<span class="td">The designer's intended understanding of how a system works. Users form their own "mental models" based on what they see. When the user's mental model doesn't match the designer's conceptual model, usability problems arise.</span></span> is the designer's intended explanation of how a system works. Users form their own <em>mental models</em> based on what they see and experience. When these two don't match, users struggle.</p>
+<p>The only bridge between the designer's mind and the user's mind is the <strong>system image</strong> &mdash; what the product actually shows. If the system image is confusing, even a brilliant conceptual model will fail.</p>
+</div>
+
+<div class="card">
+<h3>4. Mapping</h3>
+<p>Good <span class="tt">mapping<span class="td">The natural relationship between a control and its effect. Stove knobs arranged in the same layout as the burners is "good mapping." If the knobs are in a row but burners are in a square, that's bad mapping.</span></span> means the relationship between controls and effects is intuitive. When stove knobs match the layout of burners, that's good mapping. In software: if you swipe right on a timeline, time should move forward, not backward.</p>
+</div>
+
+<div class="card">
+<h3>5. Feedback</h3>
+<p>Users need to know <em>what happened</em> after they take an action. A button press should produce a visual change. A form submission should show a confirmation. Norman calls this "full and continuous information about the results of actions."</p>
+</div>
+
+<div class="card">
+<h3>6. Constraints</h3>
+<p><span class="tt">Constraints<span class="td">Limitations that guide users toward correct actions. A calendar app "constraining" you from selecting a past date for a future meeting is a helpful constraint.</span></span> limit what users can do &mdash; and that's a good thing. A greyed-out button prevents an invalid action. A date picker prevents typing "February 30th." Constraints prevent errors.</p>
+</div>
+
+<h2>The Two Gulfs</h2>
+<p>Norman identifies two fundamental gaps that cause usability failures:</p>
+<div class="vs-table">
+<div class="col">
+<h4>Gulf of Execution</h4>
+<p>The gap between what the user <em>wants</em> to do and what the system <em>allows</em> them to do. <br><br><strong>Example:</strong> You want to change your password but can't find where to do it.<br><br><strong>Fix:</strong> Clear signifiers, good navigation, intuitive labels.</p>
+</div>
+<div class="col">
+<h4>Gulf of Evaluation</h4>
+<p>The gap between the system's <em>actual state</em> and the user's ability to <em>understand</em> that state. <br><br><strong>Example:</strong> You submitted a form but see no confirmation. Did it work?<br><br><strong>Fix:</strong> Clear feedback, status indicators, meaningful error messages.</p>
+</div>
+</div>
+
+<h2>Design Thinking: The 5 Stages</h2>
+<p>Design Thinking, popularized by Stanford's d.school and IDEO, is a human-centered process for innovation:</p>
+<div class="hierarchy">
+<div class="level l0">1. EMPATHIZE &mdash; Understand the user's world</div>
+<div class="arrow">&darr;</div>
+<div class="level l1">2. DEFINE &mdash; Frame the core problem</div>
+<div class="arrow">&darr;</div>
+<div class="level l2">3. IDEATE &mdash; Brainstorm many solutions</div>
+<div class="arrow">&darr;</div>
+<div class="level l3">4. PROTOTYPE &mdash; Build quick, rough versions</div>
+<div class="arrow">&darr;</div>
+<div class="level l4">5. TEST &mdash; Put prototypes in front of real users</div>
+</div>
+<p>This process is <strong>not linear</strong> &mdash; you constantly loop back. Testing reveals new empathy insights. Defining the problem may lead to re-ideation. This iterative nature is at the heart of all modern product development.</p>
+
+<h2>Jake Knapp's Design Sprint</h2>
+<p>Jake Knapp (Google Ventures) compressed Design Thinking into a <strong>5-day structured process</strong> called the <em>Design Sprint</em>:</p>
+<table>
+<tr><th>Day</th><th>Activity</th><th>Goal</th></tr>
+<tr><td>Monday</td><td>Map &amp; define the problem</td><td>Align on the challenge</td></tr>
+<tr><td>Tuesday</td><td>Sketch competing solutions</td><td>Generate ideas individually</td></tr>
+<tr><td>Wednesday</td><td>Decide which to prototype</td><td>Commit to one direction</td></tr>
+<tr><td>Thursday</td><td>Build a realistic <span class="tt">prototype<span class="td">A rough, early version of a product built to test ideas quickly. It doesn't need to be fully functional &mdash; it just needs to feel real enough for users to react to.</span></span></td><td>Create something testable</td></tr>
+<tr><td>Friday</td><td>Test with 5 real users</td><td>Get real feedback fast</td></tr>
+</table>
+
+<div class="card brew">
+<h3>BrewRight Example: Applying Norman's Principles</h3>
+<p>Jordan, BrewRight's designer, reviews the first app mockup against Norman's checklist:</p>
+<ul>
+<li><strong>Affordance:</strong> The "Order Now" button is large and tappable &mdash; it clearly affords pressing ✓</li>
+<li><strong>Signifier:</strong> The shopping cart icon shows "2 items" with a red badge &mdash; users know there's something in their cart ✓</li>
+<li><strong>Mental Model:</strong> The menu is organized like a real coffee shop menu board (hot drinks, cold drinks, food) &mdash; matches how customers already think ✓</li>
+<li><strong>Mapping:</strong> Swiping left on a cart item removes it (matches "swipe to delete" convention) ✓</li>
+<li><strong>Feedback:</strong> After placing an order, a confirmation screen shows estimated pickup time ✓</li>
+<li><strong>Constraint:</strong> Can't select a pickup time in the past &mdash; dates are greyed out ✓</li>
+</ul>
+<p>But Jordan catches a <strong>Gulf of Evaluation</strong> problem: after customizing a drink (extra shot, oat milk), there's no visual summary showing the customizations. Users won't know if their changes were saved. She adds a visible customization tag below each drink in the cart.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Open an app on your phone. Evaluate it against Norman's six principles. Find at least one violation and describe how you'd fix it.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Don Norman's six principles (affordances, signifiers, conceptual models, mapping, feedback, constraints) are your design checklist</li>
+<li>Close the <strong>Gulf of Execution</strong> (make actions obvious) and the <strong>Gulf of Evaluation</strong> (make results clear)</li>
+<li>Design Thinking is empathize &rarr; define &rarr; ideate &rarr; prototype &rarr; test &mdash; and it loops</li>
+<li>Jake Knapp's Design Sprint compresses this into 5 days</li>
+<li>PMs don't create designs, but they evaluate designs using these principles</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod1')">&larr; Module 1</button>
+<button class="btn-next" onclick="goTo('mod3')">Module 3: Understanding Your Users &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 3 ==================== -->
+<section class="module" id="mod3">
+<div class="module-header">
+<div class="mod-num">Module 3</div>
+<h1>Understanding Your Users</h1>
+<p class="subtitle">Jobs to Be Done, continuous discovery, and the art of listening &mdash; from Christensen, Torres, and Blank.</p>
+</div>
+
+<div class="transition">With design principles in hand, it's time to learn how to deeply understand the people you're building for &mdash; because great design starts with great empathy.</div>
+
+<h2>The Golden Rule of Product</h2>
+<div class="quote">"People don't want a quarter-inch drill. They want a quarter-inch hole."<span class="attr">&mdash; Theodore Levitt (popularized by Clayton Christensen)</span></div>
+<p>Users don't buy products. They "hire" products to get a <em>job</em> done. This insight is the foundation of everything in this module.</p>
+
+<h2>Jobs to Be Done (JTBD)</h2>
+<p>Developed by Clayton Christensen (<em>Competing Against Luck</em>, <em>The Innovator's Dilemma</em>) and independently by Tony Ulwick through his <span class="tt">Outcome-Driven Innovation<span class="td">A systematic process created by Tony Ulwick (Strategyn) that identifies the metrics customers use to measure success when getting a "job" done, then finds underserved outcomes to innovate against.</span></span> (ODI) methodology, <span class="tt">JTBD<span class="td">Jobs to Be Done &mdash; a framework that says people "hire" products to accomplish specific tasks or goals in their lives, not because of demographics or features.</span></span> reframes how we think about customers:</p>
+
+<div class="vs-table">
+<div class="col">
+<h4>Traditional Thinking</h4>
+<p>"Our target customer is a 25&ndash;34 year old urban professional who drinks coffee daily."</p>
+<p>This tells you <em>who</em> they are but not <em>why</em> they buy.</p>
+</div>
+<div class="col">
+<h4>JTBD Thinking</h4>
+<p>"When I'm rushing to work in the morning, I want to get my usual coffee without waiting in line, so I can arrive on time without sacrificing my routine."</p>
+<p>This tells you the <em>situation</em>, the <em>motivation</em>, and the <em>desired outcome</em>.</p>
+</div>
+</div>
+
+<h3>The JTBD Formula</h3>
+<div class="formula">When [situation], I want to [motivation], so I can [expected outcome].</div>
+<p>This format forces you to understand <strong>context</strong> (when), <strong>desire</strong> (want), and <strong>value</strong> (so I can).</p>
+
+<h2>Teresa Torres: Continuous Discovery Habits</h2>
+<p>Teresa Torres wrote the modern playbook for understanding users in her book <em>Continuous Discovery Habits</em> (2021). Her core definition:</p>
+<div class="quote">"At a minimum, weekly touchpoints with customers, by the team building the product, where they conduct small research activities, in pursuit of a desired product outcome."<span class="attr">&mdash; Teresa Torres</span></div>
+
+<h3>The Product Trio</h3>
+<p>Discovery isn't the PM's job alone. It's owned by the <span class="tt">Product Trio<span class="td">A small cross-functional team of three people (Product Manager, Product Designer, and Tech Lead/Engineer) who collaborate on product discovery together.</span></span>:</p>
+<div class="two-col">
+<div class="card"><h4>Product Manager</h4><p>Brings the <strong>business viability</strong> lens. "Can our business support this?"</p></div>
+<div class="card"><h4>Product Designer</h4><p>Brings the <strong>user experience</strong> lens. "Can users figure this out?"</p></div>
+</div>
+<div class="card" style="max-width:460px;margin:0 auto"><h4>Tech Lead / Engineer</h4><p>Brings the <strong>technical feasibility</strong> lens. "Can we build this?"</p></div>
+
+<h3>Story-Based Interviewing</h3>
+<p>Torres's signature interview technique: <strong>collect specific stories about past behavior, not opinions about hypothetical behavior.</strong></p>
+
+<div class="vs-table">
+<div class="col">
+<h4>Bad Questions</h4>
+<ul>
+<li>"Would you use a mobile ordering app?" (hypothetical)</li>
+<li>"Don't you think our ordering is slow?" (leading)</li>
+<li>"Why do you like coffee?" (too abstract)</li>
+</ul>
+</div>
+<div class="col">
+<h4>Good Questions</h4>
+<ul>
+<li>"Tell me about the last time you bought coffee on the way to work."</li>
+<li>"Walk me through what happened when you arrived at the store."</li>
+<li>"What did you do next?"</li>
+</ul>
+</div>
+</div>
+
+<p><strong>Why stories?</strong> Humans are unreliable when predicting their own behavior. If you ask "What do you typically watch on Netflix?", people say documentaries. If you ask "Tell me about the last thing you watched," you get the truth.</p>
+
+<h2>Steve Blank: Get Out of the Building</h2>
+<p>Steve Blank, the godfather of <span class="tt">Customer Development<span class="td">A methodology created by Steve Blank that says startups should test their business hypotheses by talking to real customers early and often, before building a product.</span></span>, has a famous rule:</p>
+<div class="quote">"There are no facts inside your building, so get outside."<span class="attr">&mdash; Steve Blank</span></div>
+<p>No amount of internal brainstorming replaces talking to real customers. Blank's Customer Development process has four stages: Customer Discovery, Customer Validation, Customer Creation, and Company Building. The first two are about <em>learning</em>, not selling.</p>
+
+<h2>Experience Mapping</h2>
+<p>Torres recommends creating <span class="tt">experience maps<span class="td">A visual diagram showing the steps a customer goes through when completing a task or journey. It reveals pain points, emotions, and opportunities for improvement at each step.</span></span> to synthesize what you learn from interviews. Each member of the Product Trio independently draws what they <em>believe</em> the customer's experience looks like, then they compare. The differences reveal blind spots that interviews need to resolve.</p>
+
+<div class="card brew">
+<h3>BrewRight Example: Customer Discovery</h3>
+<p>Maya, Jordan, and Alex (the Product Trio) interview five BrewRight regulars in Week 1. They ask: <em>"Tell me about the last time you got coffee here on a workday morning."</em></p>
+<p><strong>Stories they heard:</strong></p>
+<ul>
+<li>"I walked in at 8:15 and the line was out the door. I almost left but I was already there so I waited 12 minutes. I was late to my meeting."</li>
+<li>"I always get the same thing &mdash; a large oat milk latte with an extra shot. But I have to explain it every time to a new barista."</li>
+<li>"I switched to the competitor's app last month because I could order ahead. I miss BrewRight's coffee, though &mdash; theirs tastes better."</li>
+</ul>
+<p><strong>JTBD they uncovered:</strong></p>
+<div class="formula">When I'm on my way to work and want my usual coffee, I want to skip the line and not have to re-explain my order, so I can get great-tasting coffee without being late.</div>
+<p>Notice: the job isn't "use an app." The job is "get great coffee fast without friction." The app is just one possible <em>solution</em> to that job.</p>
+</div>
+
+<h2>Nir Eyal: Understanding Habit Formation</h2>
+<p>Nir Eyal's <em>Hooked</em> model explains why some products become habits. The <strong>Hook Model</strong> has four stages:</p>
+<ol>
+<li><strong>Trigger</strong> &mdash; External (push notification) or internal (feeling bored) cue that starts the behavior</li>
+<li><strong>Action</strong> &mdash; The simplest behavior in anticipation of a reward (opening the app)</li>
+<li><strong>Variable Reward</strong> &mdash; The satisfaction the user gets (it varies to keep them engaged)</li>
+<li><strong>Investment</strong> &mdash; Something the user puts in (data, preferences, content) that makes the product better over time</li>
+</ol>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Write a JTBD statement for a product you recently "hired." Use: <em>When [situation], I want [motivation], so I can [outcome].</em> Then write 3 story-based interview questions you'd ask to learn more.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li><strong>Jobs to Be Done:</strong> Understand the <em>situation</em>, <em>motivation</em>, and <em>desired outcome</em> &mdash; not just demographics</li>
+<li><strong>Story-based interviewing:</strong> Ask about <em>specific past experiences</em>, never hypotheticals</li>
+<li><strong>Product Trio:</strong> PM + Designer + Engineer discover together &mdash; no handoffs</li>
+<li><strong>Weekly cadence:</strong> Talk to customers at least weekly (Teresa Torres)</li>
+<li><strong>Get out of the building:</strong> No facts exist inside your office (Steve Blank)</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod2')">&larr; Module 2</button>
+<button class="btn-next" onclick="goTo('mod4')">Module 4: Product Strategy &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 4 ==================== -->
+<section class="module" id="mod4">
+<div class="module-header">
+<div class="mod-num">Module 4</div>
+<h1>Product Strategy</h1>
+<p class="subtitle">From vision to competitive advantage &mdash; with Melissa Perri, Marty Cagan, and Gibson Biddle.</p>
+</div>
+
+<div class="transition">You know your users. Now let's build the strategic framework that guides what to build and why &mdash; connecting customer needs to business goals.</div>
+
+<h2>Strategy Is Not a Feature List</h2>
+<div class="quote">"Strategy is a deployable decision-making framework &mdash; not a plan."<span class="attr">&mdash; Melissa Perri, Escaping the Build Trap</span></div>
+<p>Many companies confuse a <span class="tt">roadmap<span class="td">A high-level visual plan showing where a product is headed over time. The best roadmaps focus on problems to solve and goals to hit, not lists of features with dates.</span></span> stuffed with features and dates for a strategy. That's not strategy &mdash; that's a to-do list. A real strategy answers: <em>"Given where we are today and where we want to be, what are the most important problems to solve?"</em></p>
+
+<h2>Melissa Perri's Strategy Deployment Framework</h2>
+<p>Perri defines four levels that connect long-term vision to daily team work:</p>
+<div class="hierarchy">
+<div class="level l0">VISION (2&ndash;5 years)<br><small>The future you want to create</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l1">STRATEGIC INTENTS (1&ndash;3 years)<br><small>Big business challenges standing in the way</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l2">PRODUCT INITIATIVES<br><small>Specific product problems that, if solved, advance the intents</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l3">OPTIONS / SOLUTIONS<br><small>Specific ideas teams can explore &amp; experiment with</small></div>
+</div>
+
+<h2>The Build Trap</h2>
+<p>Perri's most famous concept: the <span class="tt">Build Trap<span class="td">When a company measures success by how many features it ships (outputs) rather than the value those features create (outcomes). Teams become "feature factories" that build anything, not the right things.</span></span> is when organizations get stuck measuring success by <strong>outputs</strong> (features shipped) rather than <strong>outcomes</strong> (value created).</p>
+<div class="card warning">
+<h3>Signs You're in the Build Trap</h3>
+<ul>
+<li>The roadmap is a Gantt chart of features with deadlines</li>
+<li>Teams are too busy managing backlogs to think strategically</li>
+<li>The company never kills a product or feature &mdash; "we never really kill anything"</li>
+<li>First ideas are jumped on immediately without any validation</li>
+<li>Success = "we shipped it" rather than "customers love it"</li>
+</ul>
+</div>
+
+<h2>Product-Led vs. Other Organization Types</h2>
+<table>
+<tr><th>Type</th><th>Who Drives Product?</th><th>Risk</th></tr>
+<tr><td><strong>Sales-Led</strong></td><td>Sales contracts dictate features</td><td>One-off features that don't scale</td></tr>
+<tr><td><strong>Visionary-Led</strong></td><td>A single charismatic leader (e.g., Steve Jobs)</td><td>Unsustainable &mdash; collapses when they leave</td></tr>
+<tr><td><strong>Technology-Led</strong></td><td>Engineers build what's technically cool</td><td>"Cool things with no buyers"</td></tr>
+<tr><td><strong>Product-Led</strong> &#9733;</td><td>Business, product, and technology work in harmony</td><td>Requires cultural investment</td></tr>
+</table>
+
+<h2>Product Vision</h2>
+<div class="quote">"The product vision describes the future we are trying to create, typically somewhere between 2 and 5 years out."<span class="attr">&mdash; Marty Cagan, Inspired</span></div>
+<p>A great product vision is:</p>
+<ul>
+<li><strong>Inspiring</strong> &mdash; Makes missionaries want to join the cause</li>
+<li><strong>Customer-centric</strong> &mdash; Describes how lives improve</li>
+<li><strong>Stable</strong> &mdash; Doesn't change quarterly</li>
+<li><strong>Ambitious</strong> &mdash; Slightly scary in scope</li>
+</ul>
+
+<h2>Gibson Biddle's DHM Model</h2>
+<p>Gibson Biddle, former VP Product at Netflix, evaluates strategy through three lenses:</p>
+<div class="two-col">
+<div class="card"><h4>D &mdash; Delight</h4><p>Does this <em>delight</em> customers in a way that creates engagement and loyalty? Not just satisfy &mdash; <em>delight</em>.</p></div>
+<div class="card"><h4>H &mdash; Hard-to-Copy</h4><p>Is this advantage <em>hard to copy</em>? Network effects, unique data, brand, proprietary technology create moats.</p></div>
+</div>
+<div class="card" style="max-width:460px;margin:0 auto"><h4>M &mdash; Margin-Enhancing</h4><p>Does this <em>improve margins</em>? Great strategy creates value for customers AND the business simultaneously.</p></div>
+
+<h2>Product-Market Fit</h2>
+<p><span class="tt">Product-Market Fit<span class="td">When you've found a good market and have a product that satisfies that market. Users love it, growth happens organically, and retention is strong. Coined by Andy Rachleff, popularized by Marc Andreessen.</span></span> is the most important milestone for any product. The term was coined by Andy Rachleff (Wealthfront, Benchmark Capital) and popularized by Marc Andreessen, who defined it: <em>"Being in a good market with a product that can satisfy that market."</em></p>
+
+<h3>How to Measure It: The Sean Ellis Test</h3>
+<p>Ask users: <em>"How would you feel if you could no longer use this product?"</em></p>
+<ul>
+<li>If <strong>40%+</strong> say "Very disappointed" &rarr; You likely have PMF</li>
+<li>Below 40% &rarr; Keep iterating before investing in growth</li>
+</ul>
+
+<h3>Other PMF Signals</h3>
+<ul>
+<li><strong>Retention:</strong> Cohorts level off at a healthy percentage instead of declining to zero</li>
+<li><strong>Organic growth:</strong> Users tell other users without being asked</li>
+<li><strong>Pull:</strong> Customers buy faster than you can serve them</li>
+</ul>
+
+<div class="card brew">
+<h3>BrewRight Example: Crafting the Strategy</h3>
+<p>Maya crafts BrewRight's product strategy using Perri's framework:</p>
+<table>
+<tr><th>Level</th><th>BrewRight</th></tr>
+<tr><td><strong>Vision</strong></td><td>"Make every coffee moment effortless and personal."</td></tr>
+<tr><td><strong>Strategic Intent</strong></td><td>"Reduce customer friction to increase visit frequency among regulars by 25% within 18 months."</td></tr>
+<tr><td><strong>Product Initiative</strong></td><td>"Eliminate the pain of waiting in line and re-explaining orders."</td></tr>
+<tr><td><strong>Options</strong></td><td>Mobile pre-ordering, saved favorite orders, predictive ordering based on time-of-day patterns</td></tr>
+</table>
+<p>She evaluates through Biddle's DHM lens:</p>
+<ul>
+<li><strong>Delight:</strong> "One-tap reorder of my exact usual drink" &mdash; customers will love it</li>
+<li><strong>Hard-to-copy:</strong> Personalization improves with every order (data moat) &mdash; competitors can't copy your customer data</li>
+<li><strong>Margin-enhancing:</strong> Mobile ordering reduces staffing pressure at peak hours &mdash; same revenue, lower cost</li>
+</ul>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Draft a product vision (2-5 years) for a product you use regularly. Then evaluate one feature through Biddle's DHM lens: Is it Delightful? Hard-to-copy? Margin-enhancing?</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Strategy is a decision-making framework, not a feature list (Perri)</li>
+<li>Escape the Build Trap: measure <strong>outcomes</strong>, not outputs</li>
+<li>Vision &rarr; Strategic Intents &rarr; Product Initiatives &rarr; Options</li>
+<li>Use the DHM model: Delight + Hard-to-copy + Margin-enhancing (Biddle)</li>
+<li>Product-Market Fit is the #1 milestone &mdash; measure with the 40% test (Sean Ellis)</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod3')">&larr; Module 3</button>
+<button class="btn-next" onclick="goTo('mod5')">Module 5: Strategy to Execution &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 5 ==================== -->
+<section class="module" id="mod5">
+<div class="module-header">
+<div class="mod-num">Module 5</div>
+<h1>From Strategy to Execution: The Product Hierarchy</h1>
+<p class="subtitle">Connecting vision to daily work &mdash; OKRs, epics, stories, and everything in between.</p>
+</div>
+
+<div class="transition">Strategy sets direction. Now let's build the bridge from high-level vision to the daily work teams actually do &mdash; so every task connects to a purpose.</div>
+
+<h2>The Full Hierarchy</h2>
+<p>Every task a developer works on should trace back through a clear chain to the company's vision. Here's the full stack:</p>
+<div class="hierarchy">
+<div class="level l0">VISION &mdash; The world you want to create (2&ndash;5 yrs)</div>
+<div class="arrow">&darr;</div>
+<div class="level l1">MISSION &mdash; Your company's purpose</div>
+<div class="arrow">&darr;</div>
+<div class="level l2">STRATEGY &mdash; Key bets for the current period (1&ndash;3 yrs)</div>
+<div class="arrow">&darr;</div>
+<div class="level l3">OKRs / GOALS &mdash; Measurable quarterly targets</div>
+<div class="arrow">&darr;</div>
+<div class="level l4">THEMES &amp; EPICS &mdash; Strategic work groupings</div>
+<div class="arrow">&darr;</div>
+<div class="level l5">USER STORIES &mdash; "As a user, I want..." (1&ndash;2 weeks)</div>
+<div class="arrow">&darr;</div>
+<div class="level l6">TASKS &mdash; Technical subtasks (hours&ndash;days)</div>
+</div>
+
+<h2>OKRs: Objectives &amp; Key Results</h2>
+<p><span class="tt">OKRs<span class="td">Objectives and Key Results &mdash; a goal-setting framework where an Objective is a qualitative, inspirational goal and Key Results are 2&ndash;4 measurable milestones that tell you if you achieved it. Created by Andy Grove at Intel, popularized by John Doerr at Google.</span></span> were created by Andy Grove at Intel and popularized by John Doerr at Google. They bridge strategy and execution.</p>
+
+<div class="two-col">
+<div class="card">
+<h4>Objective</h4>
+<p><strong>Qualitative and inspirational.</strong> It describes <em>what</em> you want to achieve in motivating language.</p>
+<p><em>Example: "Become the go-to coffee app for morning commuters"</em></p>
+</div>
+<div class="card">
+<h4>Key Results</h4>
+<p><strong>Quantitative and measurable.</strong> 2&ndash;4 metrics that prove you achieved the objective.</p>
+<ul>
+<li>KR1: Reach 5,000 weekly active mobile orders</li>
+<li>KR2: Achieve 60% reorder rate among app users</li>
+<li>KR3: Reduce avg. order-to-pickup time to under 4 min</li>
+</ul>
+</div>
+</div>
+
+<div class="card warning">
+<h3>Common OKR Mistakes</h3>
+<ul>
+<li><strong>Writing tasks as Key Results:</strong> "Launch the app" is an <em>output</em>, not an outcome. Better: "Achieve 2,000 downloads in first month."</li>
+<li><strong>Too many OKRs:</strong> Stick to 3&ndash;5 objectives, each with 2&ndash;4 key results.</li>
+<li><strong>Set and forget:</strong> OKRs need weekly check-ins, not just a quarterly review.</li>
+<li><strong>Sandbagging:</strong> Setting easy targets to guarantee "success." OKRs should be ambitious &mdash; hitting 70% is often considered good.</li>
+</ul>
+</div>
+
+<h2>Themes, Epics, Stories &amp; Tasks</h2>
+<table>
+<tr><th>Level</th><th>What It Is</th><th>Size</th><th>Example</th></tr>
+<tr><td><strong>Theme</strong></td><td>Strategic grouping tied to a goal</td><td>Quarterly</td><td>"Personalized Ordering Experience"</td></tr>
+<tr><td><strong>Epic</strong></td><td>Large body of work under a theme</td><td>Weeks&ndash;months</td><td>"Favorite Orders System"</td></tr>
+<tr><td><strong>User Story</strong></td><td>Small, user-centered description of functionality</td><td>1 <span class="tt">sprint<span class="td">A fixed time period (usually 1&ndash;2 weeks) during which a team commits to completing a set amount of work. At the end, the team reviews what was done and plans the next sprint.</span></span></td><td>"As a regular, I want to reorder my usual drink in one tap"</td></tr>
+<tr><td><strong>Task</strong></td><td>Technical subtask to complete a story</td><td>Hours&ndash;days</td><td>"Build 'Reorder Last' button component"</td></tr>
+</table>
+
+<h3>Writing Great User Stories</h3>
+<div class="formula">As a [type of user], I want [goal], so that [benefit].</div>
+<p>Use the <strong>INVEST</strong> criteria (Bill Wake):</p>
+<ul>
+<li><strong>I</strong>ndependent &mdash; Can be built separately from other stories</li>
+<li><strong>N</strong>egotiable &mdash; Details can be discussed; it's not a rigid contract</li>
+<li><strong>V</strong>aluable &mdash; Delivers value to the user, not just the team</li>
+<li><strong>E</strong>stimable &mdash; Team can estimate how long it will take</li>
+<li><strong>S</strong>mall &mdash; Completable within one sprint</li>
+<li><strong>T</strong>estable &mdash; Has clear <span class="tt">acceptance criteria<span class="td">Specific conditions that must be true for a user story to be considered "done." Usually written as: "Given [context], When [action], Then [result]."</span></span></li>
+</ul>
+
+<h3>Acceptance Criteria Format</h3>
+<div class="formula">Given [precondition], When [action], Then [expected result].</div>
+
+<h2>Jeff Patton's User Story Mapping</h2>
+<p>A flat <span class="tt">backlog<span class="td">An ordered list of all the work (features, bugs, improvements) that a team might do. The Product Manager prioritizes it. Items at the top get built first.</span></span> loses the big picture. Jeff Patton's <em>Story Mapping</em> restores it by laying stories on a 2D map:</p>
+<div class="card blue">
+<h3>Story Map Structure</h3>
+<pre style="font-size:.85rem;line-height:1.5;overflow-x:auto">
+  [Browse Menu]    [Customize Drink]   [Checkout]     [Track Order]    &larr; BACKBONE
+  ─────────────────────────────────────────────────────────────────
+  View categories   Add size options    Apple Pay      Show ETA        &larr; Release 1 (MVP)
+  Search drinks     Add milk choice     Credit card    Push notify
+  ─────────────────────────────────────────────────────────────────
+  Filter by dietary Add flavor shots    Save payment   Live barista    &larr; Release 2
+  See nutrition     Temperature pref    Gift cards     Order history
+</pre>
+<p>The top row (backbone) tells the user's journey left-to-right. Below each step, stories are prioritized top-to-bottom. A horizontal line creates the <strong>Walking Skeleton</strong> &mdash; the minimum viable end-to-end experience.</p>
+</div>
+
+<div class="card brew">
+<h3>BrewRight Example: The Full Hierarchy</h3>
+<table>
+<tr><th>Level</th><th>BrewRight Example</th></tr>
+<tr><td><strong>Vision</strong></td><td>"Make every coffee moment effortless and personal."</td></tr>
+<tr><td><strong>Mission</strong></td><td>"Help busy people enjoy great coffee without the wait."</td></tr>
+<tr><td><strong>Strategy</strong></td><td>"Launch mobile ordering for regulars at our 12 locations."</td></tr>
+<tr><td><strong>OKR</strong></td><td>O: "Become the go-to app for morning commuters." KR1: 5K weekly orders. KR2: 60% reorder rate. KR3: &lt;4 min pickup.</td></tr>
+<tr><td><strong>Theme</strong></td><td>"Personalized Ordering Experience"</td></tr>
+<tr><td><strong>Epic</strong></td><td>"Favorite Orders System"</td></tr>
+<tr><td><strong>User Story</strong></td><td>"As a regular customer, I want to reorder my usual drink in one tap, so I can save time every morning."</td></tr>
+<tr><td><strong>Acceptance Criteria</strong></td><td>Given I have a previous order, When I tap "Reorder," Then my last order is added to cart with all customizations.</td></tr>
+<tr><td><strong>Tasks</strong></td><td>1. Create order history <span class="tt">API<span class="td">Application Programming Interface &mdash; a set of rules that lets different software programs talk to each other.</span></span> endpoint. 2. Build "Reorder" button component. 3. Write unit tests. 4. <span class="tt">QA<span class="td">Quality Assurance &mdash; the process of testing software to find bugs before users do.</span></span> on iOS &amp; Android.</td></tr>
+</table>
+<p>Every task traces back to the vision. The developer building the "Reorder" button knows <em>why</em> it matters.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Write one complete OKR (1 Objective + 3 Key Results) for a product you use. Then write one user story with acceptance criteria using Given/When/Then format.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>The hierarchy: Vision &rarr; Mission &rarr; Strategy &rarr; OKRs &rarr; Themes &rarr; Epics &rarr; Stories &rarr; Tasks</li>
+<li>OKRs bridge strategy and execution: qualitative Objectives + quantitative Key Results</li>
+<li>User Stories follow "As a / I want / So that" and must pass the INVEST test</li>
+<li>Story Mapping (Jeff Patton) gives you the big picture a flat backlog can't</li>
+<li>Every task should trace back to the vision &mdash; if it can't, question why it exists</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod4')">&larr; Module 4</button>
+<button class="btn-next" onclick="goTo('mod6')">Module 6: Product Discovery &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 6 (Discovery - formerly Module 7) ==================== -->
+<section class="module" id="mod6">
+<div class="module-header">
+<div class="mod-num">Module 6</div>
+<h1>Product Discovery</h1>
+<p class="subtitle">How to figure out what to build before you build it &mdash; from Marty Cagan and Teresa Torres.</p>
+</div>
+
+<div class="transition">You have a hierarchy from vision to tasks. But how do you figure out which ideas are worth building? That's discovery &mdash; the most critical skill a PM can develop.</div>
+
+<h2>The Two Inconvenient Truths</h2>
+<div class="quote">"The first truth is that at least half of our ideas are just not going to work. The second truth is that even the ideas that do prove to have potential typically require several iterations to deliver the necessary business value."<span class="attr">&mdash; Marty Cagan, SVPG</span></div>
+<p>This means on a typical feature <span class="tt">roadmap<span class="td">A high-level visual plan showing where a product is headed over time. The best roadmaps focus on problems to solve and goals to hit, not lists of features with dates.</span></span>, only 10&ndash;20% of items will produce a meaningful return. The other 80&ndash;90%? Wasted engineering time. <strong>Product discovery</strong> exists to improve those odds dramatically.</p>
+
+<h2>Discovery vs. Delivery</h2>
+<div class="vs-table">
+<div class="col">
+<h4>Discovery (What &amp; Why)</h4>
+<ul>
+<li>Determine if an idea is worth building</li>
+<li>Run by the <span class="tt">Product Trio<span class="td">A small cross-functional team of three people (Product Manager, Product Designer, and Tech Lead/Engineer) who collaborate on product discovery together.</span></span> (PM + Designer + Tech Lead)</li>
+<li>Techniques: interviews, prototypes, experiments</li>
+<li>Output: <strong>validated</strong> backlog items</li>
+<li>Continuous &mdash; always running</li>
+</ul>
+</div>
+<div class="col">
+<h4>Delivery (How &amp; When)</h4>
+<ul>
+<li>Build, test, and ship validated solutions</li>
+<li>Run by the full engineering team</li>
+<li>Techniques: sprints, code reviews, QA, deployment</li>
+<li>Output: <strong>shipped</strong> product increments</li>
+<li>Continuous &mdash; always shipping</li>
+</ul>
+</div>
+</div>
+<p>These run in <strong>parallel</strong>, not sequentially. While delivery builds Sprint N, discovery validates Sprint N+1 and N+2. This is <span class="tt">Dual-Track Agile<span class="td">An approach where product teams run two parallel tracks: a Discovery track (validating what to build) and a Delivery track (building it). Originated from Desiree Sy's 2007 paper, popularized by Marty Cagan and Jeff Patton.</span></span>.</p>
+
+<h2>Cagan's Four Big Risks</h2>
+<p>Every product idea carries four risks. Discovery's job is to address all four <em>before</em> committing engineering resources:</p>
+<table>
+<tr><th>Risk</th><th>Question</th><th>Who Owns It</th></tr>
+<tr><td><strong>Value Risk</strong></td><td>Will customers buy/use it?</td><td>Product Manager</td></tr>
+<tr><td><strong>Usability Risk</strong></td><td>Can users figure it out?</td><td>Product Designer</td></tr>
+<tr><td><strong>Feasibility Risk</strong></td><td>Can we build it?</td><td>Tech Lead / Engineer</td></tr>
+<tr><td><strong>Viability Risk</strong></td><td>Does it work for our business?</td><td>PM + Stakeholders</td></tr>
+</table>
+<p><strong>Viability</strong> is the broadest: legal compliance, cost structure, sales channel fit, brand consistency, partner contracts &mdash; everything about whether the business can <em>sustain</em> this solution.</p>
+
+<h2>Teresa Torres: Assumption Testing</h2>
+<p>Torres breaks every solution into its underlying <strong>assumptions</strong> across five categories:</p>
+<ol>
+<li><strong>Desirability</strong> &mdash; Will customers want this?</li>
+<li><strong>Usability</strong> &mdash; Can they figure out how to use it?</li>
+<li><strong>Feasibility</strong> &mdash; Can we build it?</li>
+<li><strong>Viability</strong> &mdash; Is it good for the business?</li>
+<li><strong>Ethical</strong> &mdash; Could this cause harm? (Torres's addition)</li>
+</ol>
+<p><strong>Process:</strong> Identify assumptions &rarr; Rank by risk &rarr; Test the riskiest one first &rarr; Design the smallest, cheapest experiment possible.</p>
+
+<h3>Lightweight Experiment Types</h3>
+<table>
+<tr><th>Experiment</th><th>What It Tests</th><th>How It Works</th></tr>
+<tr><td><strong>Fake Door Test</strong></td><td>Desirability</td><td>Show a button/feature that doesn't exist yet. Measure clicks to gauge interest.</td></tr>
+<tr><td><strong>Concierge Test</strong></td><td>Value</td><td>Manually deliver the value the product would automate. See if customers care enough to use it.</td></tr>
+<tr><td><strong>Wizard of Oz</strong></td><td>Usability + Value</td><td>User thinks it's a real product, but a human powers the backend.</td></tr>
+<tr><td><strong>Smoke Test</strong></td><td>Desirability</td><td>Landing page, video, or mockup measuring sign-up intent.</td></tr>
+<tr><td><strong>One-Question Survey</strong></td><td>Any</td><td>Embed in-product: "Would you be very disappointed if this feature went away?"</td></tr>
+<tr><td><strong><span class="tt">A/B Test<span class="td">An experiment where you show two versions of something (A and B) to different groups of users and measure which performs better. It's like a taste test for product features.</span></span></strong></td><td>Value at scale</td><td>Show version A to 50% of users, version B to the other 50%, compare results.</td></tr>
+</table>
+
+<h2>Eric Ries: Build-Measure-Learn</h2>
+<p>The <em>Lean Startup</em> loop is the foundational discovery cycle:</p>
+<div class="hierarchy">
+<div class="level l2">IDEAS &mdash; Form a hypothesis</div>
+<div class="arrow">&darr;</div>
+<div class="level l3">BUILD &mdash; Create an <span class="tt">MVP<span class="td">Minimum Viable Product &mdash; the smallest version of a product that lets you test your core hypothesis with real users. It's not a bad product; it's the simplest product that creates value.</span></span></div>
+<div class="arrow">&darr;</div>
+<div class="level l4">MEASURE &mdash; Collect data on real behavior</div>
+<div class="arrow">&darr;</div>
+<div class="level l5">LEARN &mdash; Validated learning: pivot or persevere?</div>
+<div class="arrow">&darr; (repeat)</div>
+</div>
+<p><strong>Critical nuance:</strong> While you <em>execute</em> the loop forward (Build &rarr; Measure &rarr; Learn), you should <em>plan</em> it in reverse (Learn &rarr; Measure &rarr; Build). Start by asking: "What do we need to <strong>learn</strong>?" Then: "What <strong>data</strong> would prove or disprove it?" Then: "What's the <strong>smallest thing</strong> we can build to get that data?" Speed of learning is the competitive advantage.</p>
+
+<h2>Melissa Perri's Product Kata</h2>
+<p>Inspired by Toyota Kata, Perri's <span class="tt">Product Kata<span class="td">A four-step, repeatable process for product discovery created by Melissa Perri. Like a martial arts kata (practiced pattern), it becomes second nature: Understand direction &rarr; Analyze current state &rarr; Explore solutions &rarr; Build &amp; optimize.</span></span> is a repeatable discovery process:</p>
+<ol>
+<li><strong>Understand the Direction</strong> &mdash; What's the strategic goal?</li>
+<li><strong>Analyze the Current State</strong> &mdash; Where are we now? What's the biggest problem?</li>
+<li><strong>Explore Solutions</strong> &mdash; Form hypotheses, run experiments</li>
+<li><strong>Build &amp; Optimize</strong> &mdash; Deliver, measure, iterate</li>
+</ol>
+<p>The cycle repeats continuously. Like a martial arts kata, practice makes it second nature.</p>
+
+<div class="card brew">
+<h3>BrewRight Example: Discovery in Action</h3>
+<p>Maya's team wants to validate "one-tap reorder" before building it.</p>
+<p><strong>Riskiest assumption:</strong> <em>"Regular customers will trust the app to remember their exact order correctly."</em> (Desirability + Usability)</p>
+<p><strong>Experiment: Concierge Test</strong></p>
+<ul>
+<li>For 2 weeks, Maya asks baristas to greet regulars with: <em>"Want your usual? Large oat milk latte, extra shot?"</em></li>
+<li><strong>Result:</strong> 85% of regulars said yes. 12% wanted a slight modification. 3% wanted something different.</li>
+<li><strong>Learning:</strong> The assumption is validated! Regulars want their "usual" remembered, but the app should allow quick modifications (extra shot, different milk, etc.).</li>
+</ul>
+<p>Maya tests a second assumption with a <strong>Fake Door</strong>:</p>
+<ul>
+<li>Adds a "Reorder Your Usual" banner to BrewRight's existing website (no app yet)</li>
+<li>Clicking shows: "Coming soon! Enter your email to be notified."</li>
+<li><strong>Result:</strong> 34% of site visitors clicked. 18% left their email. Strong signal.</li>
+</ul>
+<p>All four risks addressed before writing a single line of app code.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Think of a product idea. Identify the riskiest assumption (value, usability, feasibility, or viability). Design the smallest, cheapest experiment to test it. What would you measure?</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Half your ideas won't work &mdash; discovery finds out which half cheaply and fast (Cagan)</li>
+<li>Address all four risks: Value, Usability, Feasibility, Viability</li>
+<li>Test the riskiest assumption first with the smallest experiment (Torres)</li>
+<li>Always compare 3+ solutions &mdash; never evaluate one idea in isolation</li>
+<li>Build-Measure-Learn: speed of learning is the competitive advantage (Ries)</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod5')">&larr; Module 5</button>
+<button class="btn-next" onclick="goTo('mod7')">Module 7: Prioritization &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 7 (Prioritization - formerly Module 6) ==================== -->
+<section class="module" id="mod7">
+<div class="module-header">
+<div class="mod-num">Module 7</div>
+<h1>Prioritization Frameworks</h1>
+<p class="subtitle">You can't build everything. Here's how the best PMs decide what to build first.</p>
+</div>
+
+<div class="transition">Discovery reveals what's possible. Now you need frameworks to decide what to build first &mdash; because saying "no" is the PM's most important skill.</div>
+
+<h2>Why Prioritization Is the PM's Superpower</h2>
+<div class="quote">"Saying no is one of the most important PM skills."<span class="attr">&mdash; Lenny Rachitsky</span></div>
+<p>There will always be more ideas than resources. The PM's job is to ensure the team works on the things that create the most value. Here are the most widely-used frameworks.</p>
+
+<h2>1. RICE Scoring</h2>
+<p>Created by Intercom's product team. <span class="tt">RICE<span class="td">A prioritization formula: (Reach x Impact x Confidence) / Effort = RICE Score. Higher scores = higher priority. Created by Intercom.</span></span> gives each idea a numerical score:</p>
+<div class="formula">RICE Score = (Reach &times; Impact &times; Confidence) &divide; Effort</div>
+<table>
+<tr><th>Factor</th><th>What It Measures</th><th>How to Score</th></tr>
+<tr><td><strong>Reach</strong></td><td>How many users this affects per time period</td><td>Number (e.g., 1,000 users/quarter)</td></tr>
+<tr><td><strong>Impact</strong></td><td>How much it affects each user</td><td>3=Massive, 2=High, 1=Medium, 0.5=Low, 0.25=Minimal</td></tr>
+<tr><td><strong>Confidence</strong></td><td>How sure are you about your estimates?</td><td>100%=High, 80%=Medium, 50%=Low</td></tr>
+<tr><td><strong>Effort</strong></td><td>Total work required</td><td>Person-months (e.g., 2)</td></tr>
+</table>
+
+<div class="card brew">
+<h3>BrewRight Example: RICE in Action</h3>
+<p>Maya scores three features for the BrewRight app:</p>
+<table>
+<tr><th>Feature</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>RICE</th></tr>
+<tr><td>One-tap reorder</td><td>800</td><td>3</td><td>90%</td><td>2</td><td><strong>1,080</strong></td></tr>
+<tr><td>Loyalty points</td><td>1,000</td><td>2</td><td>60%</td><td>4</td><td><strong>300</strong></td></tr>
+<tr><td>Store locator</td><td>500</td><td>1</td><td>100%</td><td>1</td><td><strong>500</strong></td></tr>
+</table>
+<p>One-tap reorder wins decisively. High reach, massive impact (it solves the core job), high confidence (strong interview evidence), and moderate effort.</p>
+</div>
+
+<h2>2. The Kano Model</h2>
+<p>Created by Prof. Noriaki Kano (1984). Categorizes features by how they affect customer satisfaction:</p>
+<table>
+<tr><th>Category</th><th>If Present</th><th>If Absent</th><th>Example</th></tr>
+<tr><td><strong>Must-Be</strong> (Basic)</td><td>No extra satisfaction</td><td>Extreme frustration</td><td>App doesn't crash</td></tr>
+<tr><td><strong>Performance</strong> (One-Dimensional)</td><td>More = more satisfaction</td><td>Less = less satisfaction</td><td>Order speed</td></tr>
+<tr><td><strong>Delighters</strong> (Attractive)</td><td>Disproportionate delight</td><td>No dissatisfaction</td><td>"Your usual?" prediction</td></tr>
+<tr><td><strong>Indifferent</strong></td><td>No effect</td><td>No effect</td><td>Font choice in settings</td></tr>
+</table>
+<p><strong>Key insight:</strong> Delighters migrate over time. Touchscreens were once delighters &rarr; now they're must-haves. PMs must continuously discover what delights <em>today</em>.</p>
+
+<h2>3. MoSCoW Method</h2>
+<p>Created by Dai Clegg (1994). A collaborative way to categorize requirements:</p>
+<div class="two-col">
+<div class="card"><h4>Must Have</h4><p>Without these, the release fails. They define the <span class="tt">MVP<span class="td">Minimum Viable Product &mdash; the smallest version of a product that lets you test your core hypothesis with real users. It's not a bad product; it's the simplest product that creates value.</span></span>. Should not exceed 60% of total capacity.</p></div>
+<div class="card"><h4>Should Have</h4><p>Important but not critical. Find workarounds if you run out of time. ~20% of effort.</p></div>
+<div class="card"><h4>Could Have</h4><p>"Nice to have." First items cut when time or budget is tight.</p></div>
+<div class="card"><h4>Won't Have (This Time)</h4><p>Explicitly out of scope. Prevents <span class="tt">scope creep<span class="td">When new features or requirements keep getting added to a project without adjusting timelines or resources. It's a top project killer.</span></span> and manages expectations.</p></div>
+</div>
+
+<h2>4. Teresa Torres's Opportunity Solution Trees</h2>
+<p>The <span class="tt">OST<span class="td">Opportunity Solution Tree &mdash; a visual framework (by Teresa Torres) connecting a desired outcome to customer opportunities to solution ideas to assumption tests. It ensures every solution maps to a real customer need.</span></span> is a visual framework that connects business goals to customer needs to solutions to experiments:</p>
+<div class="card blue">
+<pre style="font-size:.88rem;line-height:1.6">
+        ┌──────────────────────────────┐
+        │    DESIRED OUTCOME           │
+        │  "Increase reorder rate      │
+        │   from 40% to 60%"          │
+        └──────────┬───────────────────┘
+                   │
+     ┌─────────────┼─────────────┐
+     ▼             ▼             ▼
+ [Opportunity]  [Opportunity]  [Opportunity]
+ "Customers     "Customers     "Customers
+  forget their   hate waiting   want to
+  past order"    in line"       customize
+                                easily"
+     │             │
+     ▼             ▼
+ [Solutions]    [Solutions]
+ - Saved favs   - Pre-order
+ - Order hist   - ETA display
+ - Suggestion   - Express lane
+     │
+     ▼
+ [Assumption Tests]
+ - Fake door test for "reorder" button
+ - Survey: would 40%+ miss this feature?
+</pre>
+</div>
+<p><strong>Golden rule from Torres:</strong> Always compare at least <strong>three solutions</strong> for any opportunity. Never evaluate a single idea in isolation &mdash; that triggers <span class="tt">confirmation bias<span class="td">The tendency to search for, interpret, and remember information that confirms what you already believe. In product, it means only seeing evidence that supports your favorite idea.</span></span>.</p>
+
+<h2>5. Impact vs. Effort Matrix</h2>
+<p>The simplest prioritization tool &mdash; plot ideas on a 2x2:</p>
+<div class="card">
+<pre style="font-size:.9rem;line-height:1.4;text-align:center">
+  High Impact │ Quick Wins ★  │  Big Bets
+              │ (Do first!)   │  (Plan carefully)
+  ────────────┼───────────────┼──────────────
+  Low Impact  │ Fill-Ins      │  Money Pit
+              │ (Maybe later) │  (Avoid!)
+              │   Low Effort  │  High Effort
+</pre>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>List 3 features you wish an app had. Score each using RICE. Which wins? Now categorize all three using the Kano model.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li><strong>RICE</strong> gives numerical scores &mdash; best when comparing many features</li>
+<li><strong>Kano</strong> reveals which features are must-haves vs. delighters</li>
+<li><strong>MoSCoW</strong> is great for release planning with stakeholders</li>
+<li><strong>OSTs</strong> ensure solutions map to real customer needs and outcomes</li>
+<li>Always compare multiple solutions (Torres) &mdash; never fall in love with idea #1</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod6')">&larr; Module 6</button>
+<button class="btn-next" onclick="goTo('mod8')">Module 8: Agile &amp; Teams &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 8 ==================== -->
+<section class="module" id="mod8">
+<div class="module-header">
+<div class="mod-num">Module 8</div>
+<h1>Agile, Scrum &amp; Working with Teams</h1>
+<p class="subtitle">How empowered product teams actually build software &mdash; ceremonies, roles, and Cagan's missionary mindset.</p>
+</div>
+
+<div class="transition">You know what to build and in what order. Now let's learn how teams actually build it &mdash; the rituals, roles, and rhythms of modern product development.</div>
+
+<h2>Agile in 60 Seconds</h2>
+<p><span class="tt">Agile<span class="td">A set of principles for software development where work is done in small, iterative cycles (not big upfront plans). Teams deliver working software frequently, adapt to change, and collaborate closely. Defined by the Agile Manifesto (2001).</span></span> is a set of principles (Agile Manifesto, 2001) that values:</p>
+<ul>
+<li><strong>Individuals and interactions</strong> over processes and tools</li>
+<li><strong>Working software</strong> over comprehensive documentation</li>
+<li><strong>Customer collaboration</strong> over contract negotiation</li>
+<li><strong>Responding to change</strong> over following a plan</li>
+</ul>
+<p><span class="tt">Scrum<span class="td">The most popular Agile framework. Work is done in time-boxed "sprints" (1&ndash;4 weeks). The team has three roles (Product Owner, Scrum Master, Developers) and four key events (Planning, Standup, Review, Retrospective).</span></span> is the most popular framework for putting Agile into practice.</p>
+
+<h2>Scrum Roles</h2>
+<table>
+<tr><th>Role</th><th>Responsibility</th><th>PM Connection</th></tr>
+<tr><td><strong>Product Owner</strong></td><td>Maximizes product value. Manages the backlog. Decides <em>what</em> to build and in <em>what order</em>.</td><td>Often the PM fills this role</td></tr>
+<tr><td><strong>Scrum Master</strong></td><td>Facilitates ceremonies. Removes blockers. Coaches the team on Scrum practices.</td><td>PM's ally in execution</td></tr>
+<tr><td><strong>Developers</strong></td><td>Cross-functional team (3&ndash;9 people) who build the product increment each sprint.</td><td>PM's collaborative partners</td></tr>
+</table>
+
+<h2>Scrum Events (Ceremonies)</h2>
+<table>
+<tr><th>Event</th><th>When</th><th>Duration</th><th>Purpose</th></tr>
+<tr><td><strong>Sprint Planning</strong></td><td>Start of sprint</td><td>1&ndash;2 hours</td><td>Select backlog items for this sprint; create a plan</td></tr>
+<tr><td><strong>Daily <span class="tt">Standup<span class="td">A brief daily meeting (usually 15 min) where each team member shares what they did yesterday, what they'll do today, and any blockers.</span></span></strong></td><td>Every day</td><td>15 min max</td><td>Share progress, surface blockers</td></tr>
+<tr><td><strong>Sprint Review</strong></td><td>End of sprint</td><td>1 hour</td><td>Demo completed work to stakeholders; gather feedback</td></tr>
+<tr><td><strong><span class="tt">Retrospective<span class="td">A meeting at the end of each sprint where the team reflects: What went well? What didn't? What should we improve? The goal is continuous team improvement.</span></span></strong></td><td>After review</td><td>45&ndash;60 min</td><td>Team reflects: what went well, what to improve</td></tr>
+</table>
+
+<h2>Kanban: An Alternative to Scrum</h2>
+<p><span class="tt">Kanban<span class="td">An Agile method that visualizes work on a board with columns (To Do, In Progress, Done). Unlike Scrum, there are no fixed-length sprints &mdash; work flows continuously. Teams limit "work in progress" to avoid bottlenecks.</span></span> visualizes work on a board with columns (To Do &rarr; In Progress &rarr; Done). Unlike Scrum, there are no fixed sprints &mdash; work flows continuously. The key rule: limit <strong>Work in Progress (WIP)</strong> to avoid bottlenecks.</p>
+
+<h2>Empowered Teams vs. Feature Teams</h2>
+<p>Marty Cagan's most important distinction:</p>
+<div class="vs-table">
+<div class="col">
+<h4>Feature Teams (Most Companies)</h4>
+<ul>
+<li>Given features to build by stakeholders</li>
+<li>Accountable for shipping on time (output)</li>
+<li>PM acts as a project manager / backlog admin</li>
+<li>No involvement in discovery</li>
+<li>"Mercenaries" &mdash; no passion for the problem</li>
+</ul>
+</div>
+<div class="col">
+<h4>Empowered Teams (Best Companies)</h4>
+<ul>
+<li>Given <em>problems</em> to solve</li>
+<li>Accountable for <em>business results</em> (outcomes)</li>
+<li>PM is a deep expert in customer, data, business</li>
+<li>Discovery is continuous and collaborative</li>
+<li>"Missionaries" &mdash; true believers in the vision</li>
+</ul>
+</div>
+</div>
+<div class="quote">"We need teams of missionaries, not teams of mercenaries."<span class="attr">&mdash; John Doerr (quoted by Marty Cagan)</span></div>
+
+<h2>The PM's Role in Team Execution</h2>
+<p>Lenny Rachitsky identifies <strong>unblocking the team</strong> as the PM's #1 habit:</p>
+<ul>
+<li><strong>Before the sprint:</strong> Ensure stories are well-defined with clear acceptance criteria</li>
+<li><strong>During the sprint:</strong> Answer questions fast, remove blockers, make scope trade-off decisions</li>
+<li><strong>After the sprint:</strong> Celebrate wins, facilitate retro, update stakeholders</li>
+<li><strong>Always:</strong> Shield the team from distractions and changing priorities mid-sprint</li>
+</ul>
+
+<div class="card brew">
+<h3>BrewRight Example: Sprint 1</h3>
+<p>The BrewRight team runs their first 2-week sprint. Here's how it flows:</p>
+<p><strong>Sprint Planning:</strong> Maya (PM/Product Owner) presents the top-priority story: "As a regular, I want to reorder my usual drink in one tap." Alex (Tech Lead) estimates it at 8 <span class="tt">story points<span class="td">A unit of estimation used by Agile teams to measure the relative effort/complexity of a task, not the time it takes.</span></span>. Jordan (Designer) has a tested prototype ready. The team commits to this story plus two smaller ones.</p>
+<p><strong>Daily Standups:</strong> Day 3, Alex surfaces a blocker: the legacy <span class="tt">POS<span class="td">Point of Sale &mdash; the system where customers pay for things (cash register, card terminal).</span></span> system doesn't expose order history via API. Maya escalates to the CTO and gets approval for a lightweight data bridge &mdash; <strong>unblocking the team</strong> in 4 hours.</p>
+<p><strong>Sprint Review:</strong> The team demos the reorder feature to the CEO and store managers. A store manager says: <em>"Can it also show the closest location that has their drink ready?"</em> Maya notes it as a future opportunity &mdash; she doesn't add it to the current sprint.</p>
+<p><strong>Retrospective:</strong> What went well: "Prototype was tested before sprint &mdash; no design surprises." What to improve: "API blockers should be caught during backlog refinement, not mid-sprint."</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Plan a mock sprint: pick 3 user stories from your product idea, estimate effort, and write out what your Daily Standup and Sprint Review would look like.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Scrum has three roles (PO, SM, Devs), four ceremonies (Planning, Standup, Review, Retro), and three artifacts (Product Backlog, Sprint Backlog, Increment)</li>
+<li>Empowered teams solve <em>problems</em>; feature teams build <em>features</em> (Cagan)</li>
+<li>The PM's #1 job during execution: <strong>unblock the team</strong> (Lenny)</li>
+<li>Discovery feeds delivery &mdash; validate before you build</li>
+<li>Be a missionary, not a mercenary</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod7')">&larr; Module 7</button>
+<button class="btn-next" onclick="goTo('mod9')">Module 9: Metrics &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 9 ==================== -->
+<section class="module" id="mod9">
+<div class="module-header">
+<div class="mod-num">Module 9</div>
+<h1>Metrics &amp; Measuring Success</h1>
+<p class="subtitle">What to measure, how to measure it, and what the numbers actually mean.</p>
+</div>
+
+<div class="transition">Your team is shipping. But how do you know if what you shipped is working? Time to talk metrics &mdash; the numbers that separate guessing from knowing.</div>
+
+<h2>You Can't Improve What You Don't Measure</h2>
+<p>But you also can't measure <em>everything</em>. The art is choosing the <strong>right</strong> metrics. Here are the frameworks the best PMs use.</p>
+
+<h2>1. North Star Metric</h2>
+<p>Your <span class="tt">North Star Metric<span class="td">The single metric that best captures the core value your product delivers to customers. It aligns the whole team. Examples: Airbnb = Nights Booked, Spotify = Time Spent Listening, Slack = Daily Active Users.</span></span> (popularized by Sean Ellis) is the one number that best captures the core value your product delivers:</p>
+<table>
+<tr><th>Product Type</th><th>Core Question</th><th>Example NSM</th></tr>
+<tr><td><strong>Attention</strong> (media, social)</td><td>How much time do users spend?</td><td>Netflix: Watch Time</td></tr>
+<tr><td><strong>Transaction</strong> (e-commerce, marketplace)</td><td>How many transactions happen?</td><td>Airbnb: Nights Booked</td></tr>
+<tr><td><strong>Productivity</strong> (<span class="tt">SaaS<span class="td">Software as a Service &mdash; software you access over the internet and pay for with a subscription, like Netflix or Slack.</span></span>, tools)</td><td>How efficiently do users work?</td><td>Slack: Daily Active Users</td></tr>
+</table>
+
+<h2>2. HEART Framework (Google)</h2>
+<p>Created by Kerry Rodden, Hilary Hutchinson, and Xin Fu at Google (2010). Five UX-focused metrics dimensions:</p>
+<table>
+<tr><th>Dimension</th><th>What It Measures</th><th>Example Metric</th></tr>
+<tr><td><strong>H</strong>appiness</td><td>User satisfaction &amp; attitude</td><td><span class="tt">NPS<span class="td">Net Promoter Score &mdash; a survey asking "How likely are you to recommend this product?" on a 0&ndash;10 scale. Scores of 9&ndash;10 are Promoters, 7&ndash;8 Passives, 0&ndash;6 Detractors. NPS = %Promoters &minus; %Detractors.</span></span>, in-app survey ratings, <span class="tt">CSAT<span class="td">Customer Satisfaction Score &mdash; typically a survey asking "How satisfied are you?" on a 1&ndash;5 scale. Quick way to measure satisfaction after a specific interaction.</span></span></td></tr>
+<tr><td><strong>E</strong>ngagement</td><td>How deeply users interact</td><td><span class="tt">DAU/MAU<span class="td">Daily Active Users / Monthly Active Users &mdash; the ratio shows what percentage of your monthly users come back every day. A DAU/MAU of 50% means half your monthly users use the product daily. Higher = stickier.</span></span> ratio, session duration</td></tr>
+<tr><td><strong>A</strong>doption</td><td>New users starting to use the product</td><td>New signups, onboarding completion</td></tr>
+<tr><td><strong>R</strong>etention</td><td>Users who come back</td><td>7-day / 30-day <span class="tt">retention<span class="td">The percentage of users who continue using your product over time. High retention = people keep coming back.</span></span> rate, <span class="tt">churn<span class="td">The percentage of users who stop using your product over a given time period. Churn is the opposite of retention. If 5% of users leave each month, your monthly churn rate is 5%.</span></span> rate</td></tr>
+<tr><td><strong>T</strong>ask Success</td><td>Can users complete key tasks?</td><td>Task completion rate, error rate, time-on-task</td></tr>
+</table>
+<p><strong>Pro tip:</strong> Pick 2&ndash;4 HEART dimensions most relevant to your product. Don't track all five for every feature.</p>
+
+<h2>3. Pirate Metrics: AARRR (Dave McClure)</h2>
+<p>Coined by Dave McClure (500 Startups, 2007), <span class="tt">AARRR<span class="td">Pirate Metrics &mdash; a growth funnel: Acquisition (how users find you), Activation (first "aha" moment), Retention (do they come back), Referral (do they tell friends), Revenue (do they pay). Named "pirate" because AARRR sounds like a pirate.</span></span> maps the user lifecycle as a funnel:</p>
+<div class="hierarchy">
+<div class="level l0">ACQUISITION &mdash; How do users find you?<br><small>SEO, ads, social, referrals | Track: <span class="tt">CAC<span class="td">Customer Acquisition Cost &mdash; how much money you spend to acquire one new customer. CAC = Total Marketing Spend / Number of New Customers.</span></span>, traffic by channel</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l1">ACTIVATION &mdash; Do they have the "aha" moment?<br><small>Onboarding completion, first key action | Track: signup &rarr; activation rate</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l2">RETENTION &mdash; Do they come back?<br><small>The most critical stage | Track: DAU/MAU, cohort retention, churn</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l3">REFERRAL &mdash; Do they tell others?<br><small>Word-of-mouth, viral loops | Track: NPS, referral rate, K-factor</small></div>
+<div class="arrow">&darr;</div>
+<div class="level l4">REVENUE &mdash; Do they pay?<br><small>Monetization | Track: <span class="tt">LTV<span class="td">Lifetime Value &mdash; the total revenue a single customer generates over their entire relationship with your product. LTV should be significantly higher than CAC (acquisition cost) for a healthy business.</span></span>, <span class="tt">ARPU<span class="td">Average Revenue Per User &mdash; total revenue divided by the number of users. Tells you how much each user is worth on average.</span></span>, conversion rate</small></div>
+</div>
+
+<h2>4. Leading vs. Lagging Indicators</h2>
+<div class="vs-table">
+<div class="col">
+<h4>Leading Indicators (Steering Wheel)</h4>
+<p>Predict future performance. Close to your daily work. Actionable <em>now</em>.</p>
+<ul>
+<li>Feature adoption rate</li>
+<li>Onboarding completion</li>
+<li>NPS score</li>
+<li>Add-to-cart rate</li>
+<li>Sprint velocity</li>
+</ul>
+</div>
+<div class="col">
+<h4>Lagging Indicators (Rearview Mirror)</h4>
+<p>Tell you what already happened. Slow to change. Confirm trends.</p>
+<ul>
+<li>Revenue / <span class="tt">ARR<span class="td">Annual Recurring Revenue &mdash; the total predictable revenue a subscription business expects to earn in a year. MRR is the monthly version. Key SaaS metric.</span></span></li>
+<li>Customer churn rate</li>
+<li>Lifetime Value (LTV)</li>
+<li>Market share</li>
+<li>Annual retention rate</li>
+</ul>
+</div>
+</div>
+
+<div class="card brew">
+<h3>BrewRight Example: Defining Success Metrics</h3>
+<p>Maya defines BrewRight's metrics stack:</p>
+<p><strong>North Star Metric:</strong> Weekly Mobile Orders (transaction game)</p>
+<p><strong>HEART for the Reorder Feature:</strong></p>
+<ul>
+<li><strong>Happiness:</strong> In-app rating after first reorder (target: 4.5+ stars)</li>
+<li><strong>Engagement:</strong> % of app sessions that use reorder (target: 40%+)</li>
+<li><strong>Adoption:</strong> % of app users who try reorder within first week (target: 60%)</li>
+<li><strong>Retention:</strong> 30-day retention of reorder users vs. non-reorder users</li>
+<li><strong>Task Success:</strong> Reorder completion rate (target: 95%+ &mdash; minimal drop-off)</li>
+</ul>
+<p><strong>AARRR Funnel:</strong></p>
+<ul>
+<li><strong>Acquisition:</strong> App downloads via in-store QR codes, social, word-of-mouth</li>
+<li><strong>Activation:</strong> First mobile order placed (the "aha" moment)</li>
+<li><strong>Retention:</strong> 2nd order within 7 days</li>
+<li><strong>Referral:</strong> "Share with a friend, get a free coffee" program</li>
+<li><strong>Revenue:</strong> Average order value via app vs. in-store</li>
+</ul>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>For a product you use, define: (1) a North Star Metric, (2) choose 2 HEART dimensions and write specific metrics, (3) map the AARRR funnel with one metric per stage.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li><strong>North Star Metric:</strong> One number that captures core value delivery</li>
+<li><strong>HEART:</strong> Happiness, Engagement, Adoption, Retention, Task Success (Google)</li>
+<li><strong>AARRR:</strong> Acquisition, Activation, Retention, Referral, Revenue (McClure)</li>
+<li>Track <strong>leading indicators</strong> (actionable now) alongside <strong>lagging indicators</strong> (confirm trends)</li>
+<li>Beware vanity metrics (total downloads) &mdash; focus on metrics that reflect real value</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod8')">&larr; Module 8</button>
+<button class="btn-next" onclick="goTo('mod10')">Module 10: Regulated Industries &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 10 (NEW - Regulated Industries) ==================== -->
+<section class="module" id="mod10">
+<div class="module-header">
+<div class="mod-num">Module 10</div>
+<h1>Product Management in Regulated Industries</h1>
+<p class="subtitle">Healthcare, fintech, and government &mdash; where compliance isn't optional and "move fast and break things" can break laws.</p>
+</div>
+
+<div class="transition">Everything you've learned so far applies in every industry &mdash; but regulated industries add critical constraints that change how you do discovery, delivery, and everything in between.</div>
+
+<h2>Why Regulated Industries Are Different</h2>
+<p>In consumer tech, a bug might annoy users. In regulated industries, a bug can violate the law, endanger patients, or trigger million-dollar fines. The famous Silicon Valley mantra "move fast and break things" doesn't work when "things" include patient data, financial records, or government systems.</p>
+<p>But this doesn't mean you abandon modern product practices. It means you <strong>adapt</strong> them. The best regulated-industry PMs still do discovery, still run experiments, and still ship iteratively &mdash; they just do it within guardrails.</p>
+
+<h2>Healthcare</h2>
+<p>Healthcare products must navigate some of the strictest regulations in any industry:</p>
+<div class="card">
+<h3>Key Regulations</h3>
+<ul>
+<li><strong><span class="tt">HIPAA<span class="td">Health Insurance Portability and Accountability Act &mdash; a US law that protects sensitive patient health information from being disclosed without the patient's consent or knowledge.</span></span></strong> (Health Insurance Portability and Accountability Act) &mdash; Protects patient health information. Any app that stores, transmits, or processes Protected Health Information (PHI) must comply. Violations can result in fines up to $1.9M per incident.</li>
+<li><strong><span class="tt">FDA<span class="td">Food and Drug Administration &mdash; the US government agency that regulates food, drugs, medical devices, and (increasingly) software that functions as a medical device.</span></span> Clearance</strong> &mdash; Software that functions as a medical device (SaMD) needs FDA clearance before it can be marketed. The classification (Class I, II, or III) determines the regulatory pathway.</li>
+<li><strong>Patient Safety</strong> &mdash; Clinical validation requirements mean you can't just A/B test with patients. You need institutional review boards (IRBs), informed consent, and evidence of clinical efficacy.</li>
+<li><strong>Clinical Validation</strong> &mdash; Features that influence clinical decisions need evidence-based validation, not just user satisfaction surveys.</li>
+</ul>
+</div>
+
+<h2>Fintech</h2>
+<p>Financial technology products handle money, which means regulators pay very close attention:</p>
+<div class="card">
+<h3>Key Regulations</h3>
+<ul>
+<li><strong><span class="tt">SOX<span class="td">Sarbanes-Oxley Act &mdash; a US law requiring companies to maintain accurate financial records and internal controls. Affects any publicly traded company and their software systems.</span></span></strong> (Sarbanes-Oxley) &mdash; Requires accurate financial reporting and audit trails. Any software that touches financial data must maintain detailed logs of who did what and when.</li>
+<li><strong><span class="tt">PCI-DSS<span class="td">Payment Card Industry Data Security Standard &mdash; a set of security standards that any company processing credit card payments must follow. It covers encryption, access control, network security, and regular testing.</span></span></strong> (Payment Card Industry Data Security Standard) &mdash; Required for any company processing credit card payments. Covers encryption, access control, network security, and regular testing.</li>
+<li><strong><span class="tt">KYC<span class="td">Know Your Customer &mdash; regulations requiring financial institutions to verify the identity of their customers before doing business with them. Prevents fraud and money laundering.</span></span>/<span class="tt">AML<span class="td">Anti-Money Laundering &mdash; laws and procedures designed to prevent criminals from disguising illegally obtained money as legitimate income. Financial products must implement transaction monitoring and suspicious activity reporting.</span></span></strong> (Know Your Customer / Anti-Money Laundering) &mdash; Financial products must verify user identities and monitor for suspicious transactions. This affects onboarding flows significantly.</li>
+<li><strong>Audit Trails</strong> &mdash; Every action in a financial system must be logged and traceable. This affects database design, API design, and even UI decisions.</li>
+</ul>
+</div>
+
+<h2>Government</h2>
+<p>Government technology ("GovTech") has its own unique set of constraints:</p>
+<div class="card">
+<h3>Key Regulations</h3>
+<ul>
+<li><strong><span class="tt">FedRAMP<span class="td">Federal Risk and Authorization Management Program &mdash; a US government program that provides a standardized approach to security assessment for cloud products and services used by federal agencies.</span></span></strong> (Federal Risk and Authorization Management Program) &mdash; Cloud products used by federal agencies must be FedRAMP authorized. The process takes 6&ndash;18 months and requires hundreds of security controls.</li>
+<li><strong><span class="tt">ATO<span class="td">Authority to Operate &mdash; formal approval from a government agency that a system meets their security requirements and is authorized to process data in their environment.</span></span></strong> (Authority to Operate) &mdash; Each agency grants its own ATO. Without it, your product can't be deployed in their environment.</li>
+<li><strong><span class="tt">Section 508<span class="td">A US law requiring federal agencies to make their electronic and information technology accessible to people with disabilities. This means all government software must meet WCAG accessibility guidelines.</span></span> Accessibility</strong> &mdash; All government-facing technology must be accessible to people with disabilities. This means WCAG 2.1 AA compliance at minimum &mdash; screen readers, keyboard navigation, color contrast, and more.</li>
+</ul>
+</div>
+
+<h2>How Agile Adapts to Regulated Environments</h2>
+<p>Agile doesn't disappear in regulated industries &mdash; it adapts:</p>
+<table>
+<tr><th>Standard Agile</th><th>Regulated Agile</th></tr>
+<tr><td>Ship when ready</td><td>Ship after compliance gate review</td></tr>
+<tr><td>Minimal documentation</td><td>Comprehensive documentation (required for audits)</td></tr>
+<tr><td>Team decides scope</td><td>Change Control Board reviews significant changes</td></tr>
+<tr><td>A/B test freely</td><td>A/B tests may need ethics review or regulatory approval</td></tr>
+<tr><td>Fail fast</td><td>Fail fast in discovery, but validate thoroughly before production</td></tr>
+<tr><td>Continuous deployment</td><td>Staged deployment with compliance checkpoints</td></tr>
+</table>
+<p><strong>Key principle:</strong> You can still iterate quickly in <em>discovery</em> (prototypes, mockups, interviews). The compliance gates apply to <em>delivery</em> (production code, real data, real users).</p>
+
+<h2>Discovery in Regulated Environments</h2>
+<p>Discovery still works &mdash; but with longer validation cycles and more constraints:</p>
+<ul>
+<li><strong>Prototypes are your best friend.</strong> You can test <span class="tt">wireframes<span class="td">A simple, low-fidelity sketch of a screen layout showing where elements go, without colors or final design.</span></span> and mockups freely without regulatory approval.</li>
+<li><strong>Experiments need guardrails.</strong> In healthcare, you can't run a "fake door test" that implies a clinical capability you don't have. In fintech, you can't test pricing without proper disclosures.</li>
+<li><strong>Stakeholder loops are longer.</strong> Legal, compliance, and security teams need to review solutions before they reach users.</li>
+<li><strong>Build-Measure-Learn still applies,</strong> but the "Build" step often includes a compliance review, and the "Measure" step must account for regulatory reporting requirements.</li>
+</ul>
+
+<div class="card brew">
+<h3>BrewRight Example: PCI-DSS Compliance</h3>
+<p>BrewRight processes credit card payments. Maya learns about PCI-DSS compliance: card data can't be stored on their servers. She works with Alex to integrate a PCI-compliant payment gateway (Stripe). This changes the technical architecture but doesn't delay the user experience.</p>
+<p>She also discovers their loyalty program collecting email + purchase history requires a privacy policy and data retention plan. Maya works with BrewRight's lawyer to draft both before the app launch.</p>
+<p><strong>Key learning:</strong> Compliance doesn't have to slow you down if you plan for it early. Maya adds "compliance review" as a step in her Definition of Done for any story that touches payments or personal data.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Pick a regulated industry (healthcare, finance, or government). Identify 3 compliance constraints that would change how you do product discovery. How would you adapt the Build-Measure-Learn loop?</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Regulated industries require adapting Agile, not abandoning it</li>
+<li>Healthcare (HIPAA, FDA), Fintech (SOX, PCI-DSS, KYC/AML), and Government (FedRAMP, ATO, Section 508) each have unique constraints</li>
+<li>Discovery still works &mdash; prototypes and interviews don't need regulatory approval</li>
+<li>Compliance gates apply to <em>delivery</em>, not <em>discovery</em></li>
+<li>Plan for compliance early &mdash; it's cheaper to build it in than bolt it on</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod9')">&larr; Module 9</button>
+<button class="btn-next" onclick="goTo('mod11')">Module 11: Stakeholders &amp; Launch &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 11 (NEW - Stakeholders, PRDs & GTM) ==================== -->
+<section class="module" id="mod11">
+<div class="module-header">
+<div class="mod-num">Module 11</div>
+<h1>Stakeholder Management, PRDs &amp; Go-to-Market</h1>
+<p class="subtitle">Building alignment, writing specs, and bringing products to market &mdash; the skills that turn good PMs into great ones.</p>
+</div>
+
+<div class="transition">Building great products isn't enough &mdash; you need to manage stakeholders, write specs, and bring products to market. This module covers the "soft" skills that are actually the hardest.</div>
+
+<h2>Stakeholder Management</h2>
+<p>Stakeholders are everyone with a vested interest in your product: executives, sales, marketing, customer support, legal, engineering leaders, and more. Managing them is one of the PM's most critical &mdash; and most underrated &mdash; skills.</p>
+
+<h3>The <span class="tt">RACI<span class="td">A responsibility matrix: Responsible (does the work), Accountable (owns the outcome), Consulted (gives input before decisions), Informed (told after decisions). Helps clarify who does what on a project.</span></span> Matrix</h3>
+<p>A simple framework for clarifying roles on any initiative:</p>
+<table>
+<tr><th>Letter</th><th>Role</th><th>Definition</th></tr>
+<tr><td><strong>R</strong></td><td>Responsible</td><td>Does the work. There can be multiple R's.</td></tr>
+<tr><td><strong>A</strong></td><td>Accountable</td><td>Owns the outcome. Only ONE person. The buck stops here.</td></tr>
+<tr><td><strong>C</strong></td><td>Consulted</td><td>Gives input <em>before</em> a decision is made. Two-way communication.</td></tr>
+<tr><td><strong>I</strong></td><td>Informed</td><td>Told <em>after</em> a decision is made. One-way communication.</td></tr>
+</table>
+
+<h3>Managing Up &amp; Saying No with Data</h3>
+<p>One of the hardest PM skills: telling your CEO or VP "no." The key is <strong>never say no without data</strong>:</p>
+<ul>
+<li><strong>Acknowledge the request:</strong> "I hear you. That's an interesting idea."</li>
+<li><strong>Show the trade-off:</strong> "If we build X, we delay Y by 3 weeks. Here are the RICE scores."</li>
+<li><strong>Offer an alternative:</strong> "What if we tested this assumption first with a 1-week experiment?"</li>
+<li><strong>Build trust over time:</strong> When your data-driven "no" leads to better outcomes, stakeholders learn to trust your judgment.</li>
+</ul>
+
+<h2><span class="tt">PRDs<span class="td">Product Requirements Document &mdash; a document that describes what a product or feature should do, who it's for, and how success will be measured. The modern PRD is concise and outcome-focused, not a 50-page specification.</span></span>: Product Requirements Documents</h2>
+<p>A PRD describes <em>what</em> you're building and <em>why</em>. Modern PRDs are concise (1&ndash;3 pages), outcome-focused, and living documents &mdash; not the 50-page specs of the waterfall era.</p>
+
+<div class="card blue">
+<h3>Modern PRD Template</h3>
+<ol>
+<li><strong>Problem Statement</strong> &mdash; What user/business problem are we solving?</li>
+<li><strong>Goal &amp; Success Metrics</strong> &mdash; What does success look like? How will we measure it?</li>
+<li><strong>User Stories</strong> &mdash; Who are the users? What do they need?</li>
+<li><strong>Requirements</strong> &mdash; Functional (what it does) and non-functional (performance, security, accessibility)</li>
+<li><strong>Success Metrics</strong> &mdash; Specific KPIs with targets</li>
+<li><strong>Risks &amp; Mitigations</strong> &mdash; What could go wrong? How will we prevent it?</li>
+<li><strong>Timeline &amp; Milestones</strong> &mdash; Key dates (not a Gantt chart)</li>
+</ol>
+<p><strong>When to use a full PRD:</strong> Cross-team initiatives, regulated features, or anything involving more than one sprint. <strong>When to go lighter:</strong> Small features within a single team can use a user story + acceptance criteria.</p>
+</div>
+
+<h2><span class="tt">GTM<span class="td">Go-to-Market &mdash; the plan for how you'll launch and sell your product to customers. Covers pricing, positioning, channels, launch timeline, and success metrics.</span></span>: Go-to-Market Strategy</h2>
+<p>Building the product is only half the job. Getting it to customers is the other half.</p>
+
+<h3>Launch Planning</h3>
+<ul>
+<li><strong><span class="tt">Beta<span class="td">A pre-release version of a product given to a limited group of real users for testing. Beta users provide feedback before the full public launch.</span></span> Programs</strong> &mdash; Release to a small group of early adopters first. Collect feedback, fix bugs, validate metrics before going wide.</li>
+<li><strong><span class="tt">Phased Rollouts<span class="td">Gradually releasing a product to larger groups of users over time (e.g., 5% of users, then 25%, then 100%). Reduces risk by catching problems early before they affect everyone.</span></span></strong> &mdash; Gradually expand: 5% of users &rarr; 25% &rarr; 100%. Catch problems early before they affect everyone.</li>
+<li><strong>Launch Metrics</strong> &mdash; Define what "successful launch" means <em>before</em> you launch: downloads, activation rate, first-week retention, support ticket volume.</li>
+</ul>
+
+<h3>Pricing &amp; Monetization Basics</h3>
+<table>
+<tr><th>Model</th><th>How It Works</th><th>Best For</th></tr>
+<tr><td><strong><span class="tt">Freemium<span class="td">A pricing model where the basic product is free, but premium features cost money. The free tier attracts users; the paid tier generates revenue. Examples: Spotify, Slack, Dropbox.</span></span></strong></td><td>Basic product free, premium features paid</td><td>Products with viral potential (Spotify, Slack)</td></tr>
+<tr><td><strong>Subscription</strong></td><td>Recurring payment for ongoing access</td><td>SaaS, content platforms (Netflix)</td></tr>
+<tr><td><strong>Transaction-based</strong></td><td>Fee per transaction or usage</td><td>Marketplaces, payment processors</td></tr>
+<tr><td><strong>Value-based pricing</strong></td><td>Price based on perceived value to customer</td><td>Enterprise <span class="tt">B2B<span class="td">Business-to-Business &mdash; selling products to other companies rather than individual consumers.</span></span> products</td></tr>
+</table>
+<p><strong>Willingness-to-pay research:</strong> Ask customers: "At what price would this be too expensive? A great deal? About right?" (Van Westendorp method). This gives you a price range before you commit.</p>
+
+<h2>AI/ML in Product Management (2025&ndash;2026)</h2>
+<p>AI is transforming how products are built and what they can do. As a PM, you need to understand:</p>
+<ul>
+<li><strong>When AI adds real value:</strong> Personalization, pattern recognition, prediction, content generation, automation of repetitive tasks</li>
+<li><strong>When AI is hype:</strong> Slapping "AI-powered" on a feature that's really just a simple rule or lookup table</li>
+<li><strong>Responsible AI:</strong> Bias in training data, transparency about when AI is making decisions, user consent, explainability</li>
+<li><strong>PM'ing AI features:</strong> You can't write exact acceptance criteria for probabilistic systems. Instead, define acceptable accuracy ranges, edge cases, and fallback behaviors.</li>
+<li><strong>Prompt engineering considerations:</strong> For products using LLMs, the prompt is part of the product. PMs should be involved in crafting system prompts and defining guardrails.</li>
+</ul>
+
+<div class="card brew">
+<h3>BrewRight Example: Maya's Launch Plan</h3>
+<p>Maya writes a PRD for the V1 launch. She maps stakeholders using RACI:</p>
+<table>
+<tr><th>Stakeholder</th><th>Role</th></tr>
+<tr><td>CEO</td><td><strong>I</strong>nformed &mdash; Gets weekly updates, not daily decisions</td></tr>
+<tr><td>Store Managers</td><td><strong>C</strong>onsulted &mdash; Input on in-store pickup flow</td></tr>
+<tr><td>Marketing</td><td><strong>R</strong>esponsible &mdash; Owns the launch campaign</td></tr>
+<tr><td>Engineering (Alex)</td><td><strong>A</strong>ccountable &mdash; Technical delivery</td></tr>
+</table>
+<p>She plans a <strong>phased rollout</strong>: 2 pilot stores for 4 weeks, then expand to all 12. She sets launch metrics: 500 downloads in week 1, 200 first orders, 4+ star rating.</p>
+<p>The CEO wants loyalty points in V1 but Maya uses her RICE scores to show that one-tap reorder has 3.6x the impact &mdash; and promises loyalty for V2. The CEO agrees because Maya showed the data, not just an opinion.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Write a mini-PRD for a feature: Problem, Goal, User Stories, Success Metrics, and Risks. Then draft a 3-sentence stakeholder update email.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Use RACI to clarify stakeholder roles &mdash; especially who is Accountable (only one person)</li>
+<li>Say "no" with data, not opinions &mdash; show RICE scores and trade-offs</li>
+<li>Modern PRDs are concise, outcome-focused, and living documents</li>
+<li>GTM planning includes beta programs, phased rollouts, and pre-defined launch metrics</li>
+<li>AI features need special PM skills: defining acceptable accuracy, handling edge cases, ensuring responsible use</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod10')">&larr; Module 10</button>
+<button class="btn-next" onclick="goTo('mod12')">Module 12: PM Toolbox &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 12 (PM Toolbox - formerly Module 10) ==================== -->
+<section class="module" id="mod12">
+<div class="module-header">
+<div class="mod-num">Module 12</div>
+<h1>The PM Toolbox</h1>
+<p class="subtitle">The tools modern PMs use every day &mdash; organized by category.</p>
+</div>
+
+<div class="transition">You have the skills. Now let's equip you with the tools modern PMs use every day &mdash; from analytics platforms to roadmapping frameworks.</div>
+
+<h2>Tools Are Means, Not Ends</h2>
+<p>No tool will make you a great PM. But the <em>right</em> tools, wielded well, multiply your impact. Here's what the best teams use in 2025&ndash;2026:</p>
+
+<h2>Product Analytics</h2>
+<div class="two-col">
+<div class="card"><h4>Amplitude</h4><p>Enterprise behavioral analytics. Cohort analysis, funnels, A/B tests. Best for large, complex products with compliance needs.</p></div>
+<div class="card"><h4>Mixpanel</h4><p>Event-based analytics focused on user engagement. Accessible for mid-market. 1M free events/month.</p></div>
+<div class="card"><h4>PostHog</h4><p>Open-source, developer-friendly. Combines analytics, session replay, feature flags. Can self-host for privacy.</p></div>
+<div class="card"><h4>Hotjar</h4><p>Heatmaps, session recordings, feedback widgets. Great for understanding <em>visual</em> user behavior on websites.</p></div>
+</div>
+
+<h2>Roadmapping &amp; Strategy</h2>
+<div class="two-col">
+<div class="card"><h4>Productboard</h4><p>Consolidates feedback, prioritizes features, builds customer-centric roadmaps. Supports RICE scoring. ~$30/maker/month.</p></div>
+<div class="card"><h4>Aha!</h4><p>Robust strategic planning. Idea management, goal setting, roadmap visualization. 250K+ users. From $59/user/month.</p></div>
+</div>
+
+<h2>Project Management</h2>
+<div class="two-col">
+<div class="card"><h4>Jira (Atlassian)</h4><p>Enterprise standard. Scrum boards, velocity tracking, burndown charts. Steep learning curve but unmatched customization. 3,000+ integrations.</p></div>
+<div class="card"><h4>Linear</h4><p>Modern, fast, opinionated. Built for software teams. Most teams onboard in under a day. Clean sprint management.</p></div>
+<div class="card"><h4>Asana</h4><p>Versatile middle ground for technical and non-technical teams. Strong for cross-functional projects. No native Scrum boards.</p></div>
+<div class="card"><h4>Trello (Atlassian)</h4><p>Simple Kanban boards. Best for small teams or personal task management. Visual, intuitive, free tier available.</p></div>
+</div>
+
+<h2>Design &amp; Prototyping</h2>
+<div class="two-col">
+<div class="card"><h4>Figma</h4><p>The dominant design platform (4M+ designers). UI design, prototyping, real-time collaboration. Dev Mode for handoff. AI features (2025): prompt-to-design, Figma Make.</p></div>
+<div class="card"><h4>FigJam / Miro</h4><p>Collaborative whiteboards for brainstorming, journey maps, workshop facilitation, and user flow diagrams.</p></div>
+</div>
+
+<h2>User Research</h2>
+<div class="two-col">
+<div class="card"><h4>Maze</h4><p>Rapid usability testing on prototypes. Fastest path to testing designs before engineering builds. From $99/month.</p></div>
+<div class="card"><h4>Dovetail</h4><p>Research repository. Centralizes research for tagging, analyzing, and sharing insights across the organization.</p></div>
+<div class="card"><h4>UserTesting</h4><p>Enterprise moderated &amp; unmoderated testing. Large participant panel. High-cost model.</p></div>
+<div class="card"><h4>Sprig</h4><p>In-context micro-surveys. Captures feedback at the exact moment of experience.</p></div>
+</div>
+
+<h2>Communication &amp; Documentation</h2>
+<div class="two-col">
+<div class="card"><h4>Notion</h4><p>Flexible workspace: wikis, databases, project tracking, notes. AI features included. User sentiment: 93/100. Great for docs, specs, and knowledge bases.</p></div>
+<div class="card"><h4>Confluence (Atlassian)</h4><p>Enterprise wiki. Native Jira integration. AI agents (2025) for content generation. Best for Atlassian-ecosystem teams.</p></div>
+<div class="card"><h4>Slack</h4><p>Real-time team communication. Channels for every project &amp; topic. 2,600+ integrations. The standard for fast async communication.</p></div>
+<div class="card"><h4>Loom</h4><p>Async video messaging. Record your screen + camera to explain features, share demos, or provide stakeholder updates without scheduling a meeting.</p></div>
+</div>
+
+<h2>Practical Roadmapping</h2>
+<p>Roadmaps are how PMs communicate strategy to stakeholders. But most roadmaps fail because they promise specific features on specific dates &mdash; setting everyone up for disappointment.</p>
+
+<h3>NOW / NEXT / LATER Format</h3>
+<p>The best modern roadmap format avoids dates entirely and focuses on <strong>what</strong> and <strong>why</strong>:</p>
+<div class="card blue">
+<table>
+<tr><th>NOW (Current Quarter)</th><th>NEXT (Next Quarter)</th><th>LATER (Future)</th></tr>
+<tr><td>High confidence. Committed. In progress or about to start.</td><td>Medium confidence. Planned but flexible. Might change based on learnings.</td><td>Low confidence. Aspirational. Based on current strategy but not committed.</td></tr>
+</table>
+</div>
+
+<h3>Why Date-Driven Roadmaps Fail</h3>
+<ul>
+<li><strong>False precision:</strong> "We'll ship Feature X on March 15" implies certainty that doesn't exist in software development.</li>
+<li><strong>Prevents learning:</strong> If you commit to features months ahead, you can't pivot when discovery reveals better options.</li>
+<li><strong>Encourages the Build Trap:</strong> Teams focus on hitting dates instead of delivering value.</li>
+<li><strong>Damages trust:</strong> Missing announced dates erodes stakeholder confidence. Better to under-promise and over-deliver.</li>
+</ul>
+
+<h3>Outcome-Based Roadmaps</h3>
+<p>Instead of "Build Feature X by Q2," an outcome-based roadmap says: "Improve new user activation from 30% to 50% in Q2." The <em>team</em> decides which features might achieve that outcome, and they have the freedom to pivot if early experiments point to a better solution.</p>
+
+<div class="card brew">
+<h3>BrewRight Example: Maya's Roadmap</h3>
+<table>
+<tr><th>NOW</th><th>NEXT</th><th>LATER</th></tr>
+<tr><td>One-tap reorder (core JTBD)</td><td>Loyalty program (V2 feature)</td><td>AI-powered "Your usual?" prediction</td></tr>
+<tr><td>Store location + hours</td><td>In-app payment history</td><td>Multi-location order routing</td></tr>
+</table>
+<p><strong>Why NOW priorities win:</strong> One-tap reorder directly solves the core job ("get my usual without waiting") discovered through customer interviews. Store location is a must-have basic feature. Both have high RICE scores and validated demand.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Build a NOW / NEXT / LATER roadmap for a product idea with at least 2 items per column. Explain the "why" behind your NOW priorities.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>Pick tools that match your team size, tech sophistication, and existing ecosystem</li>
+<li>Analytics (Amplitude/Mixpanel), project management (Jira/Linear), design (Figma), and research (Maze/Dovetail) are the core PM toolkit</li>
+<li>Don't over-tool &mdash; it's better to use 5 tools well than 15 poorly</li>
+<li>Use NOW/NEXT/LATER roadmaps instead of date-driven feature lists</li>
+<li>Outcome-based roadmaps give teams freedom to find the best solutions</li>
+<li>Tools change; principles don't. Master the craft, not just the software.</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod11')">&larr; Module 11</button>
+<button class="btn-next" onclick="goTo('mod13')">Module 13: Career Growth &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== MODULE 13 (Career Growth - formerly Module 11) ==================== -->
+<section class="module" id="mod13">
+<div class="module-header">
+<div class="mod-num">Module 13</div>
+<h1>PM Career Growth</h1>
+<p class="subtitle">From Associate PM to CPO &mdash; the ladder, the competencies, and the frameworks for getting there.</p>
+</div>
+
+<div class="transition">You have the knowledge and tools. Let's map out how to build a lasting PM career &mdash; from your first role to the C-suite and beyond.</div>
+
+<h2>The PM Career Ladder</h2>
+<p>From Melissa Perri and Aakash Gupta's research:</p>
+<table>
+<tr><th>Level</th><th>Scope</th><th>Focus</th></tr>
+<tr><td><strong>Associate PM</strong></td><td>A single feature</td><td>Flawless execution. Writing stories, grooming backlogs, shadowing senior PMs.</td></tr>
+<tr><td><strong>Product Manager</strong></td><td>A feature area or small product</td><td>Drives strategy for their area. Deep discovery + daily execution.</td></tr>
+<tr><td><strong>Senior PM</strong></td><td>Complex product or product line</td><td>Broader ownership, mentoring juniors, cross-team coordination.</td></tr>
+<tr><td><strong>Director of Product</strong></td><td>Multiple products/teams</td><td>Managing PMs. Setting strategies for large feature sets.</td></tr>
+<tr><td><strong>VP of Product</strong></td><td>Product line or small portfolio</td><td>Balances operational + strategic. Develops team members. Ensures company alignment.</td></tr>
+<tr><td><strong>Chief Product Officer</strong></td><td>All products company-wide</td><td>Portfolio strategy, board interaction, organizational transformation.</td></tr>
+</table>
+
+<h2>Aakash Gupta's Product / Process / People Framework</h2>
+<p>The ratio of how you spend your time shifts as you advance:</p>
+<div class="card blue">
+<table>
+<tr><th>Level</th><th>Product (What &amp; Why)</th><th>Process (How)</th><th>People (Who)</th></tr>
+<tr><td>Entry PM</td><td style="background:#dbeafe"><strong>70%</strong></td><td>20%</td><td>10%</td></tr>
+<tr><td>Senior PM</td><td>40%</td><td style="background:#dbeafe"><strong>30%</strong></td><td>30%</td></tr>
+<tr><td>VP / CPO</td><td>20%</td><td>20%</td><td style="background:#dbeafe"><strong>60%</strong></td></tr>
+</table>
+<p>Early career: master the <em>product</em>. Mid-career: master the <em>process</em>. Senior: master the <em>people</em>.</p>
+</div>
+
+<h2>Ravi Mehta's 12 PM Competencies</h2>
+<p>Created at TripAdvisor and refined at Reforge, organized into four areas:</p>
+<div class="two-col">
+<div class="card"><h4>Product Execution</h4><ul><li>Product quality</li><li>Product delivery</li><li>Feature specification</li></ul></div>
+<div class="card"><h4>Customer Insight</h4><ul><li>Fluency with data</li><li>Voice of the customer</li><li>UX design sensibility</li></ul></div>
+<div class="card"><h4>Product Strategy</h4><ul><li>Business outcome ownership</li><li>Vision &amp; roadmapping</li><li>Strategic impact</li></ul></div>
+<div class="card"><h4>Influencing People</h4><ul><li>Stakeholder management</li><li>Team leadership</li><li>Managing up</li></ul></div>
+</div>
+<p><strong>Key insight:</strong> Even peak PMs only excel at a handful of these 12. The difference is they know their gaps and build teams that compensate.</p>
+
+<h2>Shreyas Doshi's LNO Framework</h2>
+<p>How to prioritize <em>your own time</em> as a PM:</p>
+<table>
+<tr><th>Category</th><th>Impact</th><th>Target Quality</th><th>Example</th></tr>
+<tr><td><strong>Leverage</strong></td><td>10x your impact</td><td>A+ work</td><td>Key strategic decisions, critical user research, exec presentations</td></tr>
+<tr><td><strong>Neutral</strong></td><td>Regular impact</td><td>B- is fine</td><td>Routine status updates, standard documentation</td></tr>
+<tr><td><strong>Overhead</strong></td><td>Very little impact</td><td>Minimize or automate</td><td>Admin tasks, redundant meetings</td></tr>
+</table>
+<p>The biggest mistake: treating <strong>Neutral</strong> work as <strong>Leverage</strong> work due to perfectionism. Spend 80% of your energy on Leverage tasks.</p>
+
+<h2>Lenny's Magic Loop for Career Growth</h2>
+<p>From Ethan Evans (grew Amazon team from 6 to 800+), featured by Lenny Rachitsky:</p>
+<ol>
+<li>Do your current job well</li>
+<li>Ask your manager how you can help <em>them</em></li>
+<li>Do what they ask</li>
+<li>Ask if you could help in a way that <em>also</em> grows your skills toward your career goal</li>
+<li>Do as they suggest. Repeat from step 4.</li>
+</ol>
+<p>This builds trust <em>and</em> skill simultaneously. You get the promotion after you've already started operating at the next level.</p>
+
+<h2>April Dunford's Positioning Framework</h2>
+<p>From <em>Obviously Awesome</em> &mdash; positioning applies to products and to your own career. Dunford's framework answers five key questions:</p>
+<div class="card">
+<ol>
+<li><strong>Who is your best customer?</strong> &mdash; Not everyone, but the specific segment that gets the most value from your product.</li>
+<li><strong>What is your unique value?</strong> &mdash; What can you deliver that nobody else can?</li>
+<li><strong>What market category do you compete in?</strong> &mdash; Choosing the right category sets the right expectations. Slack positioned as "enterprise messaging" not "email replacement."</li>
+<li><strong>What are your competitive alternatives?</strong> &mdash; If your product didn't exist, what would customers do instead?</li>
+<li><strong>What are your unique attributes?</strong> &mdash; The capabilities that make your unique value possible.</li>
+</ol>
+</div>
+<p><strong>Career application:</strong> Position yourself the same way. What's your unique value as a PM? What type of company is your "best customer"? What makes you different from other PM candidates?</p>
+
+<h2>Ethics &amp; Responsible Product Management</h2>
+<p>With great product power comes great responsibility. The best PMs build products that improve lives &mdash; not exploit vulnerabilities.</p>
+
+<div class="card warning">
+<h3>Ethical Pitfalls to Avoid</h3>
+<ul>
+<li><strong>Dark Patterns:</strong> Deceptive UX that tricks users into actions they didn't intend &mdash; hidden unsubscribe buttons, pre-checked boxes, misleading language ("Are you sure you want to miss out?"). Several countries are now legislating against dark patterns.</li>
+<li><strong>Addictive Design:</strong> Features designed to maximize engagement at the expense of user wellbeing &mdash; infinite scroll, variable reward loops, anxiety-inducing notification patterns. Ask: "Would I be proud to explain this feature to a journalist?"</li>
+<li><strong>Data Privacy:</strong> Collecting more data than you need, selling user data without clear consent, or making it hard to delete accounts. Follow the principle of data minimization: collect only what you need.</li>
+<li><strong>Inclusive Design:</strong> Building products that exclude people with disabilities, non-English speakers, or users with slower internet connections isn't just unethical &mdash; it's bad business. Accessibility improvements benefit everyone.</li>
+</ul>
+</div>
+
+<h2>Continued Learning: The Essential Bookshelf</h2>
+<div class="two-col">
+<div class="card">
+<h4>Must-Reads</h4>
+<ul>
+<li><em>Inspired</em> &mdash; Marty Cagan</li>
+<li><em>Continuous Discovery Habits</em> &mdash; Teresa Torres</li>
+<li><em>Escaping the Build Trap</em> &mdash; Melissa Perri</li>
+<li><em>The Design of Everyday Things</em> &mdash; Don Norman</li>
+<li><em>The Lean Startup</em> &mdash; Eric Ries</li>
+<li><em>Sprint</em> &mdash; Jake Knapp</li>
+</ul>
+</div>
+<div class="card">
+<h4>Level Up</h4>
+<ul>
+<li><em>Empowered</em> &amp; <em>Transformed</em> &mdash; Cagan</li>
+<li><em>Competing Against Luck</em> &mdash; Christensen</li>
+<li><em>User Story Mapping</em> &mdash; Jeff Patton</li>
+<li><em>Hooked</em> &mdash; Nir Eyal</li>
+<li><em>Obviously Awesome</em> &mdash; April Dunford</li>
+<li><em>Measure What Matters</em> &mdash; John Doerr</li>
+</ul>
+</div>
+</div>
+
+<div class="card brew">
+<h3>BrewRight Example: Maya's Growth Path</h3>
+<p>Maya started as a marketer. Here's how her PM career could unfold:</p>
+<ul>
+<li><strong>Year 1 (PM):</strong> Owns the BrewRight app. Runs discovery, ships the MVP, defines metrics. Focus: 70% Product.</li>
+<li><strong>Year 3 (Senior PM):</strong> Owns the entire digital experience (app, web, in-store kiosks). Mentors an Associate PM. Starts influencing company-wide strategy.</li>
+<li><strong>Year 5 (Director):</strong> Manages a team of 3 PMs. Sets strategy for "digital &amp; loyalty" across all 50 locations. Focus shifts to People.</li>
+<li><strong>Year 8+ (VP):</strong> Oversees all products. Works with the CEO on 3-year product vision. Builds the product culture.</li>
+</ul>
+</div>
+
+<div class="card brew">
+<h3>BrewRight Example: Post-Launch Results</h3>
+<p>Six months after launch, the BrewRight app has <strong>8,200 weekly active users</strong>. Reorder usage is at 52%. But Maya notices 30-day retention dropping for new users who never use reorder.</p>
+<p>She runs a discovery cycle and finds that new users don't understand the app's value until their 3rd visit. <strong>Solution:</strong> improved onboarding highlighting "save your usual."</p>
+<p>After the fix, <strong>30-day retention jumps from 34% to 51%</strong>. The CEO asks about expanding to 20 new locations. Maya drafts a product vision update and presents her first company-wide strategy review.</p>
+<p>The BrewRight story shows the full PM lifecycle: from "we need an app" to a data-driven product organization. Maya used every framework in this course &mdash; JTBD, RICE, OKRs, sprints, HEART metrics, discovery, and more &mdash; to turn a vague request into measurable business value.</p>
+</div>
+
+<div class="card exercise">
+<h3>Practice Exercise</h3>
+<p>Score yourself honestly (1-5) on Ravi Mehta's 12 PM competencies. Identify your top 3 strengths and top 3 gaps. Write one action item to improve each gap.</p>
+</div>
+
+<div class="card success">
+<h3>Key Takeaways</h3>
+<ul>
+<li>The career ladder goes from feature-level (APM) to portfolio-level (CPO)</li>
+<li>Your focus shifts: Product &rarr; Process &rarr; People as you advance (Gupta)</li>
+<li>Know your competency gaps and build teams that fill them (Ravi Mehta)</li>
+<li>Spend 80% of energy on Leverage tasks, not Neutral or Overhead (Shreyas Doshi)</li>
+<li>Position yourself using Dunford's framework: know your unique value</li>
+<li>Build ethical products &mdash; avoid dark patterns, addictive design, and privacy violations</li>
+<li>Never stop learning &mdash; the best PMs are perpetual students</li>
+</ul>
+</div>
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod12')">&larr; Module 12</button>
+<button class="btn-next" onclick="goTo('assessment')">Take the Final Assessment &rarr;</button>
+</div>
+</section>
+
+<!-- ==================== ASSESSMENT ==================== -->
+<section class="module" id="assessment">
+<div class="module-header">
+<div class="mod-num">Final Assessment</div>
+<h1>Test Your PM Knowledge</h1>
+<p class="subtitle">40 questions across 8 categories. See where you're strong and where to study more.</p>
+</div>
+
+<div id="quiz-form-area">
+<div id="quiz-questions"></div>
+<div style="text-align:center;margin-top:32px">
+<button class="btn-next" onclick="submitQuiz()" style="padding:16px 48px;font-size:1.1rem">Submit Assessment</button>
+</div>
+</div>
+
+<div id="results-container" style="display:none">
+<div class="overall-score">
+<div class="big" id="overall-pct">0%</div>
+<div class="label" id="overall-label">0 of 40 correct</div>
+</div>
+<h2>Results by Category</h2>
+<p>Categories scoring below 60% are highlighted for further study. Click the module links to review.</p>
+<div class="results-grid" id="results-grid"></div>
+<div style="text-align:center;margin-top:32px">
+<button class="btn-prev" onclick="retakeQuiz()" style="margin-right:12px">Retake Assessment</button>
+<button class="btn-next" onclick="goTo('welcome')">Back to Course Home</button>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn-prev" onclick="goTo('mod13')">&larr; Module 13</button>
+<div></div>
+</div>
+</section>
+
+<script>
+window.quizQuestions = [
+
+// ============================================================
+// Category 1: PM Fundamentals (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"PM Fundamentals",q:"In the classic PM Venn diagram, product management sits at the intersection of which three areas?",opts:["Business viability, user desirability, and technical feasibility","Marketing, engineering, and design","Strategy, execution, and analytics","Sales, support, and development"],answer:0},
+
+// [Application] answer:0
+{cat:"PM Fundamentals",q:"Maya notices her team is measured solely on how many features they ship per quarter. What anti-pattern does this represent?",opts:["Confusing outputs with outcomes","Scope creep from weak prioritization","Lack of a product vision","Failing to define success metrics"],answer:0},
+
+// [Analysis] answer:1
+{cat:"PM Fundamentals",q:"Why is focusing on outcomes more valuable than focusing on outputs for a product team?",opts:["Outcomes are easier to measure than outputs","Outcomes tie work directly to customer and business value","Outcomes make sprint planning simpler for the team","Outcomes eliminate the need for a product roadmap"],answer:1},
+
+// [Application] answer:1
+{cat:"PM Fundamentals",q:"Alex pushes back on a feature because it's technically complex. Maya believes it's essential for users. What should Maya do first?",opts:["Escalate to the VP of Product for a final decision","Collaborate with Alex to explore alternative solutions that meet the user need","Override Alex's concern since user needs take priority","Remove the feature from the roadmap entirely"],answer:1},
+
+// [Recall] answer:2
+{cat:"PM Fundamentals",q:"Which of the following best describes the primary role of a product manager?",opts:["Writing detailed technical specifications for the engineering team","Designing user interfaces and conducting usability testing","Discovering and delivering solutions that are valuable, usable, and feasible","Managing the day-to-day tasks and schedules of development teams"],answer:2},
+
+// [Analysis] answer:2
+{cat:"PM Fundamentals",q:"A PM who constantly dictates exact solutions to engineers without explaining the problem is demonstrating which anti-pattern?",opts:["Analysis paralysis from too much research","Stakeholder avoidance and poor communication","Acting as a feature factory order-taker rather than a collaborative leader","Premature optimization of the product roadmap"],answer:2},
+
+// [Analysis] answer:3
+{cat:"PM Fundamentals",q:"What is the key difference between a product manager and a project manager?",opts:["Product managers write code while project managers manage schedules","Product managers focus on marketing while project managers focus on delivery","Product managers only work in agile while project managers use waterfall","Product managers own the 'what' and 'why' while project managers own the 'when' and 'how'"],answer:3},
+
+// [Application] answer:3
+{cat:"PM Fundamentals",q:"Maya's team shipped a one-tap reorder feature that increased order frequency by 15%. Which term best describes that 15% increase?",opts:["An output of the product development process","A deliverable tracked in the sprint backlog","A key performance indicator for engineering velocity","An outcome demonstrating customer and business value"],answer:3},
+
+// ============================================================
+// Category 2: Design & UX (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Design & UX",q:"Which of Don Norman's six design principles states that users should always be able to determine the current state of a system?",opts:["Visibility","Mapping","Affordance","Consistency"],answer:0},
+
+// [Application] answer:0
+{cat:"Design & UX",q:"Jordan designs the BrewRight app's order button to look raised and tappable. Which of Norman's principles is Jordan applying?",opts:["Affordance","Feedback","Constraints","Mapping"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Design & UX",q:"What is the key difference between the Gulf of Execution and the Gulf of Evaluation in Norman's model?",opts:["Execution deals with visual design while Evaluation deals with information architecture","Execution is about forming and carrying out actions while Evaluation is about interpreting system feedback","Execution applies to mobile apps while Evaluation applies to web applications","Execution involves the designer's intent while Evaluation involves business metrics"],answer:1},
+
+// [Recall] answer:1
+{cat:"Design & UX",q:"How many phases make up the standard Design Thinking process?",opts:["Three: Ideate, Prototype, Test","Five: Empathize, Define, Ideate, Prototype, Test","Four: Discover, Define, Develop, Deliver","Six: Research, Analyze, Design, Build, Test, Launch"],answer:1},
+
+// [Application] answer:2
+{cat:"Design & UX",q:"Jordan wants to rapidly validate a new rewards screen concept with real users in just one week. Which method is most appropriate?",opts:["A full Design Thinking cycle with extensive ethnographic research","A comprehensive A/B test with statistically significant sample sizes","A Google Ventures-style Design Sprint with a Friday user test","A three-month iterative design process with monthly reviews"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Design & UX",q:"Why is the 'Define' phase of Design Thinking critical before moving to Ideation?",opts:["It ensures the visual design language is established early","It satisfies compliance requirements before development begins","It frames the right problem so the team doesn't solve the wrong one","It locks down the technical architecture for the solution"],answer:2},
+
+// [Recall] answer:3
+{cat:"Design & UX",q:"In a Google Ventures Design Sprint, what happens on Day 1?",opts:["The team builds a realistic prototype for testing","The team sketches competing solution concepts individually","The team conducts usability tests with five target users","The team maps the problem space and picks a target to focus on"],answer:3},
+
+// [Application] answer:3
+{cat:"Design & UX",q:"Users repeatedly fail to find the 'Schedule Order' feature in the BrewRight app. According to Norman's model, which gulf is the team failing to bridge?",opts:["The Gulf of Evaluation, because users can't interpret system feedback","The Gulf of Mapping, because controls don't match user mental models","The Gulf of Feedback, because the system doesn't confirm actions","The Gulf of Execution, because users can't figure out how to perform their intended action"],answer:3},
+
+// ============================================================
+// Category 3: User Research (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"User Research",q:"In the Jobs-to-Be-Done framework, what does a 'job' represent?",opts:["The progress a customer is trying to make in a given circumstance","A task listed in the product backlog for the development team","A role or persona the user adopts when interacting with the product","A metric the product team tracks to measure feature success"],answer:0},
+
+// [Application] answer:0
+{cat:"User Research",q:"Maya interviews a BrewRight customer who says, 'I want to grab my coffee without waiting in line before my 9am meeting.' Using JTBD, what is the customer's job?",opts:["Obtain coffee quickly and reliably before a time-sensitive commitment","Use a mobile app to place a coffee order in advance","Avoid interacting with baristas during the morning rush","Find the cheapest coffee option near the office"],answer:0},
+
+// [Analysis] answer:1
+{cat:"User Research",q:"Why does Teresa Torres recommend continuous interviewing with the Product Trio rather than periodic large-scale research?",opts:["Large-scale research is always more expensive than continuous methods","It creates a steady stream of insights that inform ongoing discovery decisions","Continuous interviews eliminate the need for quantitative data entirely","It replaces the need for usability testing later in the process"],answer:1},
+
+// [Recall] answer:1
+{cat:"User Research",q:"Who are the three members of Torres's Product Trio?",opts:["CEO, CTO, and VP of Product","Product Manager, Designer, and Tech Lead","Scrum Master, Product Owner, and Developer","Researcher, Analyst, and Strategist"],answer:1},
+
+// [Application] answer:2
+{cat:"User Research",q:"Maya wants to understand why BrewRight customers stop using the app after two weeks. Following Steve Blank's approach, what should she do?",opts:["Analyze the app's analytics dashboard for drop-off patterns only","Send a detailed survey to all churned users via email","Get out of the building and talk directly to customers who stopped using the app","Ask the engineering team to add more onboarding tooltips"],answer:2},
+
+// [Analysis] answer:2
+{cat:"User Research",q:"In Nir Eyal's Hook Model, what is the purpose of the 'variable reward' phase?",opts:["It teaches users how to navigate the product interface","It reduces the effort required for the user to take action","It creates anticipation and engagement by delivering unpredictable value","It prompts the user to return to the product via a notification"],answer:2},
+
+// [Recall] answer:3
+{cat:"User Research",q:"What are the four phases of Nir Eyal's Hook Model in order?",opts:["Awareness, Acquisition, Activation, Retention","Discover, Learn, Use, Share","Attract, Engage, Convert, Retain","Trigger, Action, Variable Reward, Investment"],answer:3},
+
+// [Application] answer:3
+{cat:"User Research",q:"The BrewRight app sends a push notification at 7:45am ('Your usual latte is one tap away!'). In the Hook Model, what phase does this represent?",opts:["Investment, because it builds on past user behavior data","Action, because it prompts the user to place an order","Variable Reward, because the message content changes daily","Trigger, because it is an external cue prompting the user to engage"],answer:3},
+
+// ============================================================
+// Category 4: Product Strategy (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Product Strategy",q:"In Melissa Perri's framework, what is the 'Build Trap'?",opts:["When organizations measure success by shipping features rather than achieving outcomes","When teams build prototypes that are too polished for early testing","When companies build internal tools instead of customer-facing products","When engineering debt prevents the team from releasing new features"],answer:0},
+
+// [Application] answer:0
+{cat:"Product Strategy",q:"BrewRight's CEO insists on building a social feed feature because a competitor has one. According to Perri, what should Maya do?",opts:["Redirect the conversation to what customer outcome the social feed would drive","Build the feature quickly to avoid falling behind the competitor","Add the feature to the roadmap but give it a low priority score","Conduct a Design Sprint to validate the social feed concept"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Product Strategy",q:"What is the key distinction between product-market fit and product-market-fit maintenance?",opts:["Product-market fit is about pricing while maintenance is about feature retention","Product-market fit is a milestone to reach, but it must be continuously defended as markets and customer needs evolve","Product-market fit applies to startups and maintenance applies only to enterprises","Product-market fit focuses on acquisition and maintenance focuses on revenue"],answer:1},
+
+// [Recall] answer:1
+{cat:"Product Strategy",q:"What do the letters DHM stand for in Gibson Biddle's strategy framework?",opts:["Design, Hypothesize, Measure","Delight, Hard-to-copy, Margin-enhancing","Discover, Harden, Monetize","Define, Hypothesize, Mobilize"],answer:1},
+
+// [Application] answer:2
+{cat:"Product Strategy",q:"Maya is crafting BrewRight's product vision. Which statement best qualifies as an effective product vision?",opts:["Increase mobile orders by 40% within two quarters across all locations","Implement one-tap reorder, scheduled pickup, and a loyalty rewards program","Become the neighborhood coffee experience that knows every customer by name and never wastes a moment of their day","Integrate with three third-party delivery platforms by end of year"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Product Strategy",q:"Why is a 'Hard-to-copy' advantage important in Biddle's DHM framework?",opts:["It prevents the engineering team from spending time on duplicated effort","It ensures the product passes regulatory compliance reviews","It creates a durable competitive moat that sustains long-term business value","It makes the product easier for new users to learn and adopt"],answer:2},
+
+// [Recall] answer:3
+{cat:"Product Strategy",q:"According to Perri, what is the role of a product strategy?",opts:["To define the exact features to build in each quarter","To allocate budget across engineering, design, and marketing teams","To document all technical requirements for the development backlog","To connect the product vision to outcomes through a deliberate set of choices"],answer:3},
+
+// [Application] answer:3
+{cat:"Product Strategy",q:"BrewRight is growing fast but users are churning after their first month. Applying the DHM framework, which element should Maya investigate first?",opts:["Margin-enhancing opportunities to improve revenue per customer","Hard-to-copy advantages that competitors cannot replicate easily","The product vision statement to ensure it is inspiring enough","Delight factors to understand what is or isn't creating habitual value for users"],answer:3},
+
+// ============================================================
+// Category 5: Strategy to Execution (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Strategy to Execution",q:"What does the INVEST acronym stand for in the context of writing user stories?",opts:["Independent, Negotiable, Valuable, Estimable, Small, Testable","Iterative, Notable, Verified, Efficient, Scoped, Tracked","Incremental, Needed, Validated, Engineered, Sized, Timed","Integrated, Narrow, Visible, Executable, Stable, Tested"],answer:0},
+
+// [Application] answer:0
+{cat:"Strategy to Execution",q:"Maya writes the OKR: 'Objective: Make reordering effortless. KR: 80% of repeat customers use one-tap reorder within 6 months.' What makes this a well-formed OKR?",opts:["The objective is qualitative and inspiring while the key result is measurable and time-bound","The objective includes a specific metric and the key result describes the feature","The objective focuses on a feature and the key result measures team velocity","The objective and key result both describe the same quantitative target"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Strategy to Execution",q:"Why should key results be outcomes rather than outputs?",opts:["Outcome-based key results are easier for stakeholders to understand at a glance","Outcome-based key results ensure the team focuses on impact, not just task completion","Outcome-based key results require less measurement infrastructure to track","Outcome-based key results prevent the need for sprint retrospectives"],answer:1},
+
+// [Recall] answer:1
+{cat:"Strategy to Execution",q:"In Jeff Patton's user story mapping, what does the horizontal axis (the 'backbone') represent?",opts:["The technical architecture layers from frontend to backend","The sequence of user activities that form the end-to-end experience","The priority ranking of features from highest to lowest business value","The timeline of sprint deliverables from current to future quarters"],answer:1},
+
+// [Application] answer:2
+{cat:"Strategy to Execution",q:"Maya's story reads: 'As a busy commuter, I want to schedule my coffee pickup for a specific time, so that my order is ready exactly when I arrive.' Alex says it's too big for one sprint. How should Maya handle this?",opts:["Move the entire story to a future sprint when there is more capacity","Ask Alex to work overtime to fit the story into the current sprint","Split the story into smaller slices that each deliver incremental user value","Remove the story from the backlog since it cannot be completed quickly"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Strategy to Execution",q:"What is the primary benefit of the goal hierarchy (vision, strategy, OKRs, initiatives, stories)?",opts:["It creates a strict approval chain for every product decision","It reduces the total number of meetings the team must attend","It ensures every piece of work traces back to a strategic objective","It assigns each team member a specific level of the hierarchy to own"],answer:2},
+
+// [Recall] answer:3
+{cat:"Strategy to Execution",q:"What is the standard user story format?",opts:["Given [context], When [action], Then [result]","In order to [goal], the [user] needs [feature]","[Feature name]: [Description] - [Acceptance criteria]","As a [type of user], I want [goal], so that [benefit]"],answer:3},
+
+// [Application] answer:3
+{cat:"Strategy to Execution",q:"BrewRight's company goal is 'Become the most loved local coffee app.' Maya's team sets an objective: 'Make the first order experience delightful.' Which level of the goal hierarchy does Maya's team objective sit at?",opts:["Company vision level, setting the long-term aspiration","Product strategy level, defining the competitive approach","Initiative level, describing a specific project to execute","Team OKR level, translating strategy into measurable team goals"],answer:3},
+
+// ============================================================
+// Category 6: Discovery & Validation (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Discovery & Validation",q:"What are Marty Cagan's four big risks that product discovery must address?",opts:["Value risk, usability risk, feasibility risk, and business viability risk","Market risk, competitive risk, technical risk, and financial risk","Adoption risk, retention risk, scalability risk, and compliance risk","Design risk, development risk, deployment risk, and data risk"],answer:0},
+
+// [Application] answer:0
+{cat:"Discovery & Validation",q:"Alex warns that integrating real-time barista queue data into the BrewRight app would require six months of backend work. Which of Cagan's four risks is Alex raising?",opts:["Feasibility risk, because the solution may not be technically viable within constraints","Value risk, because customers may not want the feature","Usability risk, because the interface could be confusing","Business viability risk, because the cost may exceed the budget"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Discovery & Validation",q:"Why is it important to test the riskiest assumption first rather than validating assumptions in sequence?",opts:["Testing the riskiest assumption first is required by the Scrum framework","It prevents wasting resources on ideas that might fail on a fundamental assumption","It simplifies the project timeline by eliminating the longest task first","It ensures the engineering team has clarity on what to build next sprint"],answer:1},
+
+// [Recall] answer:1
+{cat:"Discovery & Validation",q:"In the Build-Measure-Learn loop, what is the primary goal of the 'Build' phase?",opts:["To deliver a fully polished feature to production users","To create the minimum artifact needed to test a hypothesis","To complete the engineering backlog items for the current sprint","To build comprehensive documentation for the product requirements"],answer:1},
+
+// [Application] answer:2
+{cat:"Discovery & Validation",q:"Maya hypothesizes that BrewRight customers would pay $2/month for a premium subscription with free delivery. What is the fastest way to test this?",opts:["Build the full subscription billing system and launch to all users","Commission a market research firm to conduct a three-month pricing study","Run a fake-door test showing the subscription offer and measuring sign-up intent","Ask the sales team to verbally pitch the idea at each store location"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Discovery & Validation",q:"What is the key difference between the Product Kata and a one-time experiment?",opts:["Product Kata applies only to enterprise products while experiments apply to consumer apps","Product Kata is a Scrum ceremony while an experiment is a Kanban practice","Product Kata is an ongoing iterative cycle of setting direction, understanding current state, and running experiments toward a target condition","Product Kata focuses on quantitative metrics while experiments focus on qualitative insights"],answer:2},
+
+// [Recall] answer:3
+{cat:"Discovery & Validation",q:"What does BML stand for in Lean Startup methodology?",opts:["Budget, Milestone, Launch","Benchmark, Monitor, Leverage","Blueprint, Manage, Learn","Build, Measure, Learn"],answer:3},
+
+// [Application] answer:3
+{cat:"Discovery & Validation",q:"Maya's team built a paper prototype of a new 'group order' feature and tested it with five users. Three could not complete the flow. Which of Cagan's risks has the team surfaced?",opts:["Value risk, because users don't see the benefit of group ordering","Feasibility risk, because the prototype was not technically functional","Business viability risk, because group orders may not be profitable","Usability risk, because users struggled to complete the intended workflow"],answer:3},
+
+// ============================================================
+// Category 7: Prioritization (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Prioritization",q:"In the RICE prioritization framework, what do the four letters stand for?",opts:["Reach, Impact, Confidence, Effort","Revenue, Integration, Cost, Efficiency","Risk, Innovation, Complexity, Execution","Relevance, Importance, Capacity, Effect"],answer:0},
+
+// [Application] answer:0
+{cat:"Prioritization",q:"Maya scores two features using RICE. Feature A: Reach=1000, Impact=3, Confidence=80%, Effort=4. Feature B: Reach=500, Impact=3, Confidence=100%, Effort=2. Which has the higher RICE score?",opts:["Feature B, because its RICE score of 750 is higher than Feature A's score of 600","Feature A, because it reaches more users overall","Both features have equal RICE scores after calculation","Feature A, because its reach alone makes it more valuable"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Prioritization",q:"Why might a team choose the Kano model over RICE for prioritization?",opts:["Kano is faster to calculate than RICE for large backlogs","Kano reveals how features affect user satisfaction differently, distinguishing must-haves from delighters","Kano eliminates the need for estimating development effort","Kano is the only framework that accounts for competitive analysis"],answer:1},
+
+// [Recall] answer:1
+{cat:"Prioritization",q:"In the Kano model, what is a 'Must-Be' (or basic) quality?",opts:["A feature that delights users when present but is not expected","A feature that causes dissatisfaction when absent but does not increase satisfaction when present","A feature whose satisfaction increases linearly with its level of implementation","A feature that users are indifferent to regardless of its presence"],answer:1},
+
+// [Application] answer:2
+{cat:"Prioritization",q:"BrewRight's stakeholders request 12 new features but the team can only deliver 5 this quarter. Maya uses MoSCoW. Which features should the team build first?",opts:["'Could Have' features that would impress the CEO at the quarterly review","'Won't Have' features from the previous quarter that were deferred","'Must Have' features that are essential for the product to function and meet goals","'Should Have' features that are important but can be partially descoped"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Prioritization",q:"What is the primary advantage of using Opportunity Solution Trees (OSTs) over a flat prioritized backlog?",opts:["OSTs eliminate the need for stakeholder alignment meetings","OSTs require fewer data inputs than any scoring framework","OSTs visually connect desired outcomes to the opportunities and solutions being considered, preventing orphaned features","OSTs guarantee that the highest-scoring features are always built first"],answer:2},
+
+// [Recall] answer:3
+{cat:"Prioritization",q:"On an Impact/Effort matrix, which quadrant contains the 'Quick Wins'?",opts:["High effort, high impact","Low effort, low impact","High effort, low impact","Low effort, high impact"],answer:3},
+
+// [Application] answer:3
+{cat:"Prioritization",q:"Maya maps BrewRight features on an Impact/Effort matrix. 'Dark mode' is low effort, low impact. 'AI-based personalized recommendations' is high effort, high impact. Which should she prioritize as a Quick Win?",opts:["AI-based personalized recommendations, because high impact justifies the effort","Dark mode, because it's low effort regardless of impact level","Both should be prioritized equally on the next sprint","Neither qualifies as a Quick Win based on their positions on the matrix"],answer:3},
+
+// ============================================================
+// Category 8: Agile & Teams (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Agile & Teams",q:"What are the three roles defined in the Scrum framework?",opts:["Product Owner, Scrum Master, and Developers","Product Manager, Project Manager, and Engineering Lead","Sprint Lead, Backlog Manager, and QA Analyst","Architect, Designer, and Tester"],answer:0},
+
+// [Application] answer:0
+{cat:"Agile & Teams",q:"During sprint planning, Maya's team commits to 10 story points but consistently delivers only 7. What should the Scrum Master facilitate?",opts:["A retrospective discussion to understand why estimates differ from delivery and adjust planning accordingly","An escalation to management requesting additional developers for the team","Skipping the next sprint review to save time for more development work","Increasing story point estimates so the team appears to hit their targets"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Agile & Teams",q:"What is the key difference between an empowered product team and a feature team?",opts:["Empowered teams are larger and have more specialized roles than feature teams","Empowered teams own outcomes and discover solutions, while feature teams receive a roadmap of features to build","Empowered teams work only on new products while feature teams maintain existing ones","Empowered teams skip sprint ceremonies to move faster than feature teams"],answer:1},
+
+// [Recall] answer:1
+{cat:"Agile & Teams",q:"Which of the following is a core Kanban practice?",opts:["Assigning all tasks to specific individuals at the start of each sprint","Visualizing the workflow and limiting work in progress","Holding daily 15-minute standup meetings at the same time each day","Locking the sprint backlog so no changes can be made mid-sprint"],answer:1},
+
+// [Application] answer:2
+{cat:"Agile & Teams",q:"BrewRight's team frequently starts new work before finishing existing items, causing delays. Which agile practice would most directly address this?",opts:["Adding more detailed acceptance criteria to each user story","Switching from two-week sprints to one-week sprints","Implementing Kanban WIP limits to cap the amount of concurrent work","Hiring an additional developer to increase the team's throughput"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Agile & Teams",q:"Why does Marty Cagan argue that empowered teams produce better outcomes than feature teams?",opts:["Empowered teams have higher engineering talent on average","Empowered teams receive larger budgets and more executive support","Empowered teams are closest to the problem and can leverage their expertise to find the best solutions","Empowered teams skip the discovery phase and move directly to building"],answer:2},
+
+// [Recall] answer:3
+{cat:"Agile & Teams",q:"Which Scrum event is specifically designed for the team to inspect their process and identify improvements?",opts:["Sprint Planning, where the team selects work for the next sprint","Sprint Review, where the team demonstrates completed work to stakeholders","Daily Standup, where the team synchronizes on daily progress","Sprint Retrospective, where the team reflects on how to improve their process"],answer:3},
+
+// [Application] answer:3
+{cat:"Agile & Teams",q:"Maya wants her BrewRight team to be empowered rather than a feature team. Which behavior best demonstrates an empowered team?",opts:["The team waits for the VP of Product to approve every design before building","The team focuses on shipping the features listed on the executive roadmap","The team reports daily status updates to three levels of management","The team is given a customer problem and decides the best solution through discovery"],answer:3},
+
+// ============================================================
+// Category 9: Metrics & Analytics (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Metrics & Analytics",q:"What does the HEART framework measure?",opts:["Happiness, Engagement, Adoption, Retention, and Task success","Heuristics, Efficiency, Accessibility, Reliability, and Throughput","Hypotheses, Experiments, Analysis, Results, and Takeaways","Hierarchy, Effort, Allocation, Revenue, and Timeline"],answer:0},
+
+// [Application] answer:0
+{cat:"Metrics & Analytics",q:"Maya defines BrewRight's North Star Metric as 'Weekly active orders per customer.' Why is this a strong North Star Metric?",opts:["It reflects the core value exchange between the customer and the product","It measures how many features the team ships each week","It tracks the total revenue generated by the coffee chain","It counts the number of new users who download the app"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Metrics & Analytics",q:"What is the difference between a leading indicator and a lagging indicator?",opts:["Leading indicators are always quantitative while lagging indicators are qualitative","A leading indicator predicts future outcomes while a lagging indicator confirms what has already happened","Leading indicators are measured weekly while lagging indicators are measured quarterly","Leading indicators come from user research while lagging indicators come from analytics"],answer:1},
+
+// [Recall] answer:1
+{cat:"Metrics & Analytics",q:"What are the five stages of the AARRR (Pirate Metrics) framework?",opts:["Awareness, Appeal, Ask, Act, Advocate","Acquisition, Activation, Retention, Referral, Revenue","Analysis, Alignment, Action, Review, Repeat","Attract, Acquire, Activate, Retain, Recover"],answer:1},
+
+// [Application] answer:2
+{cat:"Metrics & Analytics",q:"BrewRight sees high app downloads but very few users complete their first order. Which AARRR stage is broken?",opts:["Acquisition, because users are not finding the app effectively","Retention, because users are not returning after their first visit","Activation, because users are not reaching the initial value moment","Revenue, because the pricing model is discouraging first purchases"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Metrics & Analytics",q:"Why is it dangerous to rely on a single vanity metric like total registered users?",opts:["Vanity metrics are too difficult for stakeholders to understand in reports","Vanity metrics cannot be tracked using standard analytics tools","Vanity metrics can show growth while masking problems like poor engagement or high churn","Vanity metrics are only useful for B2B products, not consumer applications"],answer:2},
+
+// [Recall] answer:3
+{cat:"Metrics & Analytics",q:"A North Star Metric should capture what essential quality?",opts:["The total revenue the product generates per fiscal quarter","The number of features shipped by the product team each sprint","The percentage of the market the product has captured versus competitors","The core value the product delivers to customers in a single measurable number"],answer:3},
+
+// [Application] answer:3
+{cat:"Metrics & Analytics",q:"Maya tracks 'number of menu items viewed' as a metric. Alex argues it's not useful. Which criticism is most valid?",opts:["The metric is too hard to track with current analytics infrastructure","The metric is a lagging indicator that takes too long to collect","The metric only applies to new users and ignores returning customers","The metric doesn't indicate whether viewing the menu leads to orders or satisfaction"],answer:3},
+
+// ============================================================
+// Category 10: Regulated Industries & Launch (8 questions)
+// Answer distribution: 0,0,1,1,2,2,3,3
+// ============================================================
+
+// [Recall] answer:0
+{cat:"Regulated Industries & Launch",q:"What is the primary purpose of a Product Requirements Document (PRD)?",opts:["To communicate the what, why, and success criteria of a product initiative to the team and stakeholders","To assign individual tasks and deadlines to each developer on the team","To document the results of user testing sessions conducted after launch","To list every technical API endpoint the engineering team must build"],answer:0},
+
+// [Application] answer:0
+{cat:"Regulated Industries & Launch",q:"BrewRight must comply with food safety regulations for its mobile ordering feature. How should Maya incorporate this into the product process?",opts:["Treat compliance as a constraint integrated into discovery and development from the start","Address compliance only after the feature is built and ready for launch","Delegate all compliance responsibility to the legal department entirely","Delay the feature until all regulations are fully understood by the PM"],answer:0},
+
+// [Analysis] answer:1
+{cat:"Regulated Industries & Launch",q:"Why is stakeholder management critical for PMs working in regulated industries?",opts:["Stakeholders in regulated industries control the product backlog directly","Compliance, legal, and regulatory stakeholders can block launches if not engaged early and continuously","Stakeholder management is only important in regulated industries, not in other contexts","Regulated industry stakeholders replace the need for user research"],answer:1},
+
+// [Recall] answer:1
+{cat:"Regulated Industries & Launch",q:"What does GTM stand for in the context of product launches?",opts:["General Target Metrics","Go-To-Market","Growth Through Marketing","Goal-Tracking Model"],answer:1},
+
+// [Application] answer:2
+{cat:"Regulated Industries & Launch",q:"Maya is preparing BrewRight's Go-To-Market plan for launching scheduled pickup in three new cities. Which element is most essential?",opts:["A detailed Gantt chart showing every engineering task and dependency","A comprehensive competitive analysis of all coffee apps in those cities","A clear plan for how target customers will learn about, try, and adopt the new feature","A list of all bugs fixed in the previous release cycle"],answer:2},
+
+// [Analysis] answer:2
+{cat:"Regulated Industries & Launch",q:"What is the most important ethical consideration for a PM when designing features that use customer data?",opts:["Ensuring the data enables the most features possible for the engineering roadmap","Collecting as much data as possible to maximize analytics capabilities","Being transparent about data usage and ensuring customers can provide informed consent","Using data exclusively for revenue optimization and advertising personalization"],answer:2},
+
+// [Recall] answer:3
+{cat:"Regulated Industries & Launch",q:"Which career skill is most essential for a PM to grow from mid-level to senior leadership?",opts:["Writing more detailed technical specifications and architecture documents","Learning to code so they can directly contribute to the engineering backlog","Mastering visual design tools to create higher-fidelity prototypes independently","Developing strategic thinking and the ability to influence without authority"],answer:3},
+
+// [Application] answer:3
+{cat:"Regulated Industries & Launch",q:"Maya is asked to add a feature that tracks customer location continuously to send promotions. She has ethical concerns. What should Maya do?",opts:["Build the feature exactly as requested since it was approved by leadership","Remove location tracking entirely and cancel the promotion feature","Ignore the concern since the legal team already approved the data policy","Advocate for a privacy-respecting approach such as opt-in location sharing with clear user benefits"],answer:3}
+
+];
+;
+
+// Render quiz
+(function(){
+const container = document.getElementById('quiz-questions');
+if(!container) return;
+window.quizQuestions.forEach((q,i) => {
+let html = '<div class="quiz-q"><h3>Q'+(i+1)+'. <span class="tag blue">'+q.cat+'</span> '+q.q+'</h3>';
+q.opts.forEach((opt,j) => {
+html += '<label><input type="radio" name="q'+i+'" value="'+j+'" onclick="this.parentElement.parentElement.querySelectorAll(\'label\').forEach(l=>l.classList.remove(\'selected\'));this.parentElement.classList.add(\'selected\')"> '+opt+'</label>';
+});
+html += '</div>';
+container.innerHTML += html;
+});
+})();
+</script>
+
+</main>
+<script>
+// Navigation & Progress
+const modules = ['welcome','mod1','mod2','mod3','mod4','mod5','mod6','mod7','mod8','mod9','mod10','mod11','mod12','mod13','assessment'];
+const visited = new Set(['welcome']);
+
+function goTo(id) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  document.querySelectorAll('#nav a').forEach(a => {
+    a.classList.remove('active');
+    if (a.dataset.mod === id) a.classList.add('active');
+  });
+  visited.add(id);
+  updateProgress();
+  document.querySelector('.sidebar').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('#nav a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); goTo(a.dataset.mod); });
+});
+
+function updateProgress() {
+  const total = modules.length;
+  const done = visited.size;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// Quiz Logic
+function submitQuiz() {
+  const questions = window.quizQuestions || [];
+  const cats = {};
+  let total = 0, correct = 0;
+  questions.forEach((q, i) => {
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    const userAns = sel ? parseInt(sel.value) : -1;
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) correct++;
+    total++;
+    if (!cats[q.cat]) cats[q.cat] = {correct:0, total:0};
+    cats[q.cat].total++;
+    if (isCorrect) cats[q.cat].correct++;
+    // Highlight
+    document.querySelectorAll('input[name="q'+i+'"]').forEach(inp => {
+      const lbl = inp.parentElement;
+      if (parseInt(inp.value) === q.answer) lbl.classList.add('correct');
+      else if (inp.checked) lbl.classList.add('incorrect');
+    });
+  });
+  const pct = Math.round((correct/total)*100);
+  document.getElementById('quiz-form-area').style.display = 'none';
+  const rc = document.getElementById('results-container');
+  rc.style.display = 'block';
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('overall-label').textContent = correct + ' of ' + total + ' correct';
+  const grid = document.getElementById('results-grid');
+  grid.innerHTML = '';
+  const catNames = Object.keys(cats).sort();
+  catNames.forEach(cat => {
+    const c = cats[cat];
+    const cp = Math.round((c.correct/c.total)*100);
+    const cls = cp >= 80 ? 'high' : cp >= 50 ? 'med' : 'low';
+    const msg = cp >= 80 ? 'Strong understanding!' : cp >= 50 ? 'Good foundation &mdash; review this module.' : 'Needs more study &mdash; re-read this module.';
+    grid.innerHTML += '<div class="result-card"><h4>'+cat+'</h4><div class="score-pct" style="color:'+(cls==='high'?'var(--success)':cls==='med'?'var(--warning)':'var(--accent)')+'">'+cp+'%</div><div class="score-bar"><div class="score-fill '+cls+'" style="width:'+cp+'%"></div></div><div class="result-msg">'+c.correct+'/'+c.total+' &mdash; '+msg+'</div></div>';
+  });
+}
+
+function retakeQuiz() {
+  document.getElementById('results-container').style.display = 'none';
+  document.getElementById('quiz-form-area').style.display = 'block';
+  document.querySelectorAll('.quiz-q label').forEach(l => { l.classList.remove('correct','incorrect','selected'); });
+  document.querySelectorAll('.quiz-q input').forEach(i => { i.checked = false; });
+}
+</script>
+</body>
+</html>
